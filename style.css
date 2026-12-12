@@ -13,6 +13,27 @@
   --display: "Cormorant Garamond", "Gowun Batang", Georgia, serif;
 }
 
+/* ---------- 다크 모드: 카드 종이가 짙은 초록으로 바뀌어요 ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #153a30;
+    --ink: #f1ead8;
+    --ink-soft: #b4c2b8;
+    --berry: #ff9a9e;
+    --gold-deep: #d9b25f;
+  }
+
+  .card {
+    border: 1px solid rgba(217, 178, 95, .28);
+    border-bottom: 0;
+  }
+
+  .letter {
+    border: 1px solid rgba(217, 178, 95, .28);
+    border-top: 0;
+  }
+}
+
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; background: var(--pine-0); }
@@ -289,6 +310,9 @@ main { position: relative; }
     padding: 8px 6px 9px;
     transform: translateX(-50%) rotate(-1.5deg);
     text-align: center;
+    --ink: #20332b;
+    --ink-soft: #5b665f;
+    --berry: #a82a36;
     background: #f4eee0;
     color: var(--ink);
     box-shadow:
