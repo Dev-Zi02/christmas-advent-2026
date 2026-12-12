@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2a22">
+<title>DAY-2 · 성탄 묵상</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></symbol>
+</svg>
+
+<main>
+  <section class="stage">
+    <div class="sticky">
+      <div class="env-back" aria-hidden="true"></div>
+
+      <div class="env-flap" aria-hidden="true">
+        <svg class="face-out" viewBox="0 0 440 175" preserveAspectRatio="none">
+          <polygon points="0,0 440,0 220,175" fill="#b2303c" stroke="#d9b25f" stroke-opacity=".6" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <svg class="face-in" viewBox="0 0 440 175" preserveAspectRatio="none">
+          <polygon points="0,0 440,0 220,175" fill="#7d1d2a" stroke="#d9b25f" stroke-opacity=".4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+
+      <article class="card">
+        <div class="card-in">
+          <svg class="star" aria-hidden="true"><use href="#star"/></svg>
+          <p class="day">DAY-2</p>
+          <p class="until">성탄까지 2일</p>
+          <h1>묵상 제목</h1>
+          <p class="verse">말씀 구절이 들어갈 자리예요.</p>
+          <p class="ref">책 장:절</p>
+        </div>
+      </article>
+
+      <div class="env-front">
+        <svg aria-hidden="true" viewBox="0 0 440 300" preserveAspectRatio="none">
+          <polygon points="0,0 222,172 0,300" fill="#9a2431"/>
+          <polygon points="440,0 218,172 440,300" fill="#a12733"/>
+          <polygon points="0,300 220,160 440,300" fill="#bf3945"/>
+          <g fill="none" stroke="#d9b25f" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke">
+            <polyline points="0,0 222,172 0,300" vector-effect="non-scaling-stroke"/>
+            <polyline points="440,0 218,172 440,300" vector-effect="non-scaling-stroke"/>
+            <polyline points="0,300 220,160 440,300" vector-effect="non-scaling-stroke"/>
+          </g>
+        </svg>
+        <button type="button" class="label" aria-label="카드 열기"><b>DAY-2</b><span>12월 23일</span></button>
+      </div>
+
+      <div class="seal" aria-hidden="true"><svg><use href="#star"/></svg></div>
+
+      <div class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l7 7 7-7"/></svg></div>
+    </div>
+  </section>
+
+  <div class="letter">
+    <h2>묵상</h2>
+    <p class="todo">묵상 내용을 여기에 적어요.</p>
+    <p class="todo">문단은 필요한 만큼 추가할 수 있어요.</p>
+
+    <div class="orn" aria-hidden="true"><svg><use href="#star"/></svg></div>
+
+    <h2>오늘의 기도</h2>
+    <p class="todo">기도문을 여기에 적어요.</p>
+
+    <div class="orn" aria-hidden="true"><svg><use href="#star"/></svg></div>
+    <p class="signoff">성탄까지 2일</p>
+  </div>
+  <div class="page-end"></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

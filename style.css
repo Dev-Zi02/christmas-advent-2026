@@ -1,0 +1,404 @@
+:root {
+  --pine-0: #071813;
+  --pine-1: #0d2a22;
+  --pine-2: #17463a;
+  --berry: #a82a36;
+  --berry-deep: #6b1824;
+  --gold: #d9b25f;
+  --gold-deep: #9a7a32;
+  --paper: #f6f2e8;
+  --ink: #20332b;
+  --ink-soft: #5b665f;
+  --serif: "Gowun Batang", "Nanum Myeongjo", "Noto Serif KR", "Batang", serif;
+  --display: "Cormorant Garamond", "Gowun Batang", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--pine-0); }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--serif);
+  color: var(--ink);
+  line-height: 1.9;
+  font-size: 17px;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(120% 70% at 50% 0%, var(--pine-2) 0%, var(--pine-1) 48%, var(--pine-0) 100%)
+    fixed;
+}
+
+/* 별빛: 고정된 작은 점들 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3.5px 3.5px at 44% 22%, rgba(255, 240, 205, 0.95) 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 86% 9%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 15% 49%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 67% 30%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 58% 56%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(2.5px 2.5px at 14% 73%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 75% 18%, rgba(255, 240, 205, 0.95) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 83% 83%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(2.5px 2.5px at 76% 77%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 31% 8%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 40% 56%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(2.5px 2.5px at 18% 76%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 90% 26%, rgba(255, 240, 205, 0.95) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 77% 76%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 50% 15%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 11% 75%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 29% 66%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(2.5px 2.5px at 57% 43%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(3.5px 3.5px at 61% 49%, rgba(255, 240, 205, 0.95) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 34% 26%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(2.5px 2.5px at 13% 76%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 66% 46%, rgba(255, 240, 205, 0.8) 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 39% 80%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 68% 56%, rgba(255, 240, 205, 0.8) 0 45%, transparent 75%),
+    radial-gradient(3.5px 3.5px at 22% 65%, rgba(255, 240, 205, 0.95) 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 8% 88%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(2.5px 2.5px at 76% 43%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(2.5px 2.5px at 47% 79%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 61% 11%, rgba(255, 240, 205, 0.8) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 63% 92%, rgba(255, 240, 205, 0.7) 0 45%, transparent 75%),
+    radial-gradient(4px 4px at 10% 96%, rgba(255, 240, 205, 0.95) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 42% 85%, rgba(255, 240, 205, 0.9) 0 45%, transparent 75%),
+    radial-gradient(3px 3px at 60% 39%, rgba(255, 240, 205, 0.8) 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 88% 47%, rgba(255, 240, 205, 0.8) 0 45%, transparent 75%),
+    radial-gradient(14px 14px at 53% 27%, rgba(255, 226, 160, .22), transparent 70%),
+    radial-gradient(14px 14px at 86% 20%, rgba(255, 226, 160, .22), transparent 70%),
+    radial-gradient(14px 14px at 71% 13%, rgba(255, 226, 160, .22), transparent 70%),
+    radial-gradient(14px 14px at 35% 42%, rgba(255, 226, 160, .22), transparent 70%),
+    radial-gradient(14px 14px at 24% 37%, rgba(255, 226, 160, .22), transparent 70%),
+    radial-gradient(14px 14px at 58% 56%, rgba(255, 226, 160, .22), transparent 70%);
+}
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+main { position: relative; }
+
+/* ---------- 카드 (기본: 애니메이션 없는 정적 배치) ---------- */
+.stage { position: relative; }
+
+.env-back, .env-flap, .env-front, .seal, .hint { display: none; }
+
+.card {
+  position: relative;
+  width: min(94vw, 480px);
+  margin: max(7svh, env(safe-area-inset-top)) auto 0;
+  background: var(--paper);
+  border-radius: 8px 8px 0 0;
+}
+
+.card-in {
+  padding: clamp(28px, 6svh, 48px) 24px 36px;
+  text-align: center;
+}
+
+.star { width: 22px; height: 22px; color: var(--gold-deep); }
+
+.day {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(3.4rem, 17vw, 4.6rem);
+  line-height: 1;
+  color: var(--berry);
+  letter-spacing: .01em;
+}
+
+.until {
+  margin: 8px 0 0;
+  font-size: .9rem;
+  color: var(--ink-soft);
+}
+
+.card h1 {
+  margin: 22px 0 0;
+  font-size: clamp(1.5rem, 6.4vw, 1.8rem);
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.verse {
+  margin: 28px auto 0;
+  max-width: 24em;
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.verse::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--display);
+  font-size: 3rem;
+  line-height: .6;
+  color: var(--gold-deep);
+  margin-bottom: 4px;
+}
+
+.ref {
+  margin: 10px 0 0;
+  font-size: .9rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- 편지 본문 (카드 아래로 이어지는 종이) ---------- */
+.letter {
+  position: relative;
+  width: min(94vw, 480px);
+  margin: -1px auto 0;
+  padding: 4px 24px 48px;
+  background: var(--paper);
+  border-radius: 0 0 8px 8px;
+}
+
+.letter h2 {
+  margin: 32px 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--berry);
+}
+
+.letter p {
+  margin: 0 0 1.1em;
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+
+.letter .todo { color: var(--ink-soft); }
+
+.orn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 36px 0 4px;
+  color: var(--gold-deep);
+}
+
+.orn::before, .orn::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: .45;
+}
+
+.orn svg { width: 16px; height: 16px; }
+
+.signoff {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.page-end { height: calc(10svh + env(safe-area-inset-bottom)); }
+
+/* ======================================================
+   봉투 연출: 움직임을 줄이지 않았고, 화면 높이가 충분할 때만
+   ====================================================== */
+@media (prefers-reduced-motion: no-preference) and (min-height: 481px) {
+  .js .stage {
+    --W: min(88vw, 400px);
+    --EH: calc(var(--W) * .68);
+    --w0: calc(var(--W) - 32px);
+    --w1: min(94vw, 480px);
+    --t0: calc(50svh - var(--EH) / 2 + var(--EH) * .3);
+    --h0: calc(var(--EH) * .6);
+    --p: 0;
+    --f: 0;
+    --e: 0;
+    --drop: calc(var(--e) * 80svh);
+    height: 240svh;
+  }
+
+  .js .sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .js .env-back, .js .env-flap, .js .env-front, .js .seal, .js .hint {
+    display: block;
+  }
+
+  .js .env-back, .js .env-flap, .js .env-front {
+    position: absolute;
+    left: calc(50% - var(--W) / 2);
+    width: var(--W);
+    pointer-events: none;
+  }
+
+  .js .env-back {
+    z-index: 1;
+    top: calc(50svh - var(--EH) / 2);
+    height: var(--EH);
+    border-radius: 3px;
+    background:
+      repeating-linear-gradient(45deg, rgba(0,0,0,.10) 0 2px, transparent 2px 10px),
+      var(--berry-deep);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55);
+    transform: translateY(var(--drop));
+  }
+
+  .js .env-front {
+    z-index: 4;
+    top: calc(50svh - var(--EH) / 2);
+    height: var(--EH);
+    transform: translateY(var(--drop));
+  }
+
+  .js .env-front > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .js .env-flap {
+    z-index: 5;
+    top: calc(50svh - var(--EH) / 2);
+    height: calc(var(--EH) * .585);
+    transform-origin: 50% 0;
+    transform:
+      translateY(var(--drop))
+      perspective(900px)
+      rotateX(calc(var(--f) * -180deg));
+  }
+
+  .js .env-flap svg { display: block; width: 100%; height: 100%; }
+  .js .env-flap .face-in { display: none; }
+  .js .stage.open .env-flap { z-index: 2; }
+  .js .stage.open .env-flap .face-out { display: none; }
+  .js .stage.open .env-flap .face-in { display: block; }
+
+  .js .label {
+    position: absolute;
+    left: 50%;
+    bottom: 11%;
+    width: 46%;
+    padding: 8px 6px 9px;
+    transform: translateX(-50%) rotate(-1.5deg);
+    text-align: center;
+    background: #f4eee0;
+    color: var(--ink);
+    box-shadow:
+      inset 0 0 0 4px #f4eee0,
+      inset 0 0 0 5px rgba(154, 122, 50, .75),
+      0 3px 8px rgba(0, 0, 0, .3);
+    line-height: 1.2;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .2s ease;
+  }
+
+  .js .label:hover { transform: translateX(-50%) rotate(-1.5deg) scale(1.05); }
+  .js .label:active { transform: translateX(-50%) rotate(-1.5deg) scale(.97); }
+  .js .label:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+  .js .label b {
+    display: block;
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 7.4vw, 2.2rem);
+    line-height: 1;
+    color: var(--berry);
+  }
+
+  .js .label span {
+    display: block;
+    margin-top: 3px;
+    font-size: .74rem;
+    color: var(--ink-soft);
+  }
+
+  .js .seal {
+    position: absolute;
+    z-index: 6;
+    left: calc(50% - 23px);
+    top: calc(50svh - var(--EH) / 2 + var(--EH) * .585 - 23px);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: var(--berry-deep);
+    background: radial-gradient(circle at 35% 30%, #f3dc9a 0%, var(--gold) 45%, var(--gold-deep) 100%);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .15);
+    transform: translateY(var(--drop)) scale(calc(1 + var(--f) * .4));
+    opacity: max(0, calc(1 - var(--f) * 5));
+    pointer-events: none;
+  }
+
+  .js .seal svg { position: absolute; inset: 11px; width: 24px; height: 24px; }
+
+  .js .hint {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    top: calc(50svh + var(--EH) / 2 + 40px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--gold);
+    opacity: max(0, calc(1 - var(--p) * 9));
+  }
+
+  .js .hint svg {
+    display: block;
+    width: 32px;
+    height: 32px;
+    animation: nudge 1.6s ease-in-out infinite;
+  }
+
+  .js .seal { animation: pulse 2s ease-out infinite; }
+
+  @keyframes nudge {
+    0%, 100% { transform: translateY(0); opacity: .6; }
+    50% { transform: translateY(8px); opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 3px 8px rgba(0,0,0,.4), 0 0 0 0 rgba(217,178,95,.55); }
+    70%, 100% { box-shadow: 0 3px 8px rgba(0,0,0,.4), 0 0 0 16px rgba(217,178,95,0); }
+  }
+
+  .js .card {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: calc(var(--t0) + (7svh - var(--t0)) * var(--e));
+    width: calc(var(--w0) + (var(--w1) - var(--w0)) * var(--e));
+    height: calc(var(--h0) + (93svh - var(--h0)) * var(--e));
+    margin: 0;
+    overflow: hidden;
+    transform: translateX(-50%);
+  }
+
+  .js .card-in {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--w1);
+    height: 93svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 14svh;
+    transform: translateX(-50%);
+    opacity: clamp(0, calc((var(--e) - .55) * 2.5), 1);
+  }
+}
