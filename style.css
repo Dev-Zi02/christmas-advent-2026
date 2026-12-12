@@ -243,7 +243,7 @@ main { position: relative; }
     --f: 0;
     --e: 0;
     --drop: calc(var(--e) * 80svh);
-    height: 240svh;
+    height: 360svh;
   }
 
   .js .sticky {

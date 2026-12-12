@@ -12,43 +12,72 @@
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const smooth = (t) => t * t * (3 - 2 * t);
 
-  let queued = false;
+  // 스크롤 위치(target)를 따라 화면 값(shown)이 천천히 따라가요
+  const FOLLOW = 0.06;
+  let target = 0;
+  let shown = 0;
+  let running = false;
 
-  function update() {
-    queued = false;
-    if (!animated.matches) return;
-
-    const rect = stage.getBoundingClientRect();
-    const range = rect.height - window.innerHeight;
-    const p = range > 0 ? clamp(-rect.top / range) : 1;
-
+  function render() {
     // 1단계: 봉투 덮개가 열림 / 2단계: 카드가 올라와 화면을 채움
-    const f = smooth(clamp(p / 0.28));
-    const e = smooth(clamp((p - 0.25) / 0.6));
+    const f = smooth(clamp(shown / 0.28));
+    const e = smooth(clamp((shown - 0.25) / 0.6));
 
-    stage.style.setProperty("--p", p.toFixed(4));
+    stage.style.setProperty("--p", shown.toFixed(4));
     stage.style.setProperty("--f", f.toFixed(4));
     stage.style.setProperty("--e", e.toFixed(4));
     stage.classList.toggle("open", f > 0.5);
   }
 
-  function queue() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(update);
+  function frame() {
+    const diff = target - shown;
+    if (Math.abs(diff) < 0.0004) {
+      shown = target;
+      running = false;
+    } else {
+      shown += diff * FOLLOW;
+    }
+    render();
+    if (running) requestAnimationFrame(frame);
   }
 
-  // 스티커를 누르면 카드가 완전히 열릴 때까지 자동으로 내려가요
+  function readScroll() {
+    if (!animated.matches) return;
+    const rect = stage.getBoundingClientRect();
+    const range = rect.height - window.innerHeight;
+    target = range > 0 ? clamp(-rect.top / range) : 1;
+    if (!running) {
+      running = true;
+      requestAnimationFrame(frame);
+    }
+  }
+
+  // 스티커를 누르면 카드가 완전히 열릴 때까지 천천히 내려가요
+  const DURATION = 3200;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
   const openCard = () => {
     const range = stage.offsetHeight - window.innerHeight;
-    const top = stage.getBoundingClientRect().top + window.scrollY + range * 0.9;
-    window.scrollTo({ top, behavior: "smooth" });
+    const start = window.scrollY;
+    const end = stage.getBoundingClientRect().top + start + range * 0.9;
+    const t0 = performance.now();
+
+    const step = (now) => {
+      const t = clamp((now - t0) / DURATION);
+      window.scrollTo(0, start + (end - start) * easeInOut(t));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   };
+
   const label = stage.querySelector(".label");
   if (label) label.addEventListener("click", openCard);
 
-  window.addEventListener("scroll", queue, { passive: true });
-  window.addEventListener("resize", queue);
-  animated.addEventListener("change", queue);
-  update();
+  window.addEventListener("scroll", readScroll, { passive: true });
+  window.addEventListener("resize", readScroll);
+  animated.addEventListener("change", readScroll);
+
+  readScroll();
+  shown = target;
+  render();
 })();
