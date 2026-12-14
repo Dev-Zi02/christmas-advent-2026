@@ -12,8 +12,7 @@
     root.lang = l;
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === l)));
   };
-  const browser = (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "ko";
-  apply(q || saved || browser);
+  apply(q || saved || "ko");
   buttons.forEach((b) =>
     b.addEventListener("click", () => {
       apply(b.dataset.setLang);
