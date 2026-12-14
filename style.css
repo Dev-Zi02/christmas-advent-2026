@@ -115,7 +115,7 @@ main { position: relative; }
   width: min(94vw, 480px);
   margin: max(7svh, env(safe-area-inset-top)) auto 0;
   background: var(--paper);
-  border-radius: 8px 8px 0 0;
+  border-radius: 24px 24px 0 0;
 }
 
 .card-in {
@@ -124,10 +124,13 @@ main { position: relative; }
 }
 
 .star { width: 22px; height: 22px; color: var(--gold-deep); }
+.fir { width: 26px; height: 30px; color: var(--gold-deep); }
 
 .day {
   margin: 12px 0 0;
   font-family: var(--display);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
   font-style: italic;
   font-weight: 600;
   font-size: clamp(3.4rem, 17vw, 4.6rem);
@@ -183,7 +186,7 @@ main { position: relative; }
   margin: -1px auto 0;
   padding: 4px 24px 48px;
   background: var(--paper);
-  border-radius: 0 0 8px 8px;
+  border-radius: 0 0 24px 24px;
 }
 
 .letter h2 {
@@ -200,6 +203,19 @@ main { position: relative; }
 }
 
 .letter .todo { color: var(--ink-soft); }
+
+.letter .video { margin: 4px 0 1.1em; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video figcaption { margin-top: 8px; font-size: .85rem; color: var(--ink-soft); }
+.video figcaption a { color: inherit; text-underline-offset: 3px; }
+
+.letter .guide { padding: 12px 14px; border-left: 3px solid var(--gold-deep); font-size: .98rem; }
+.guide b { display: block; margin-bottom: 2px; font-size: .85rem; color: var(--berry); }
+
+.ask { margin: 0 0 1.1em; padding-left: 1.4em; }
+.ask li { margin-bottom: .8em; font-size: 1.05rem; text-wrap: pretty; }
+.ask li::marker { color: var(--berry); font-weight: 700; }
 
 .orn {
   display: flex;
@@ -234,7 +250,7 @@ main { position: relative; }
 @media (prefers-reduced-motion: no-preference) and (min-height: 481px) {
   .js .stage {
     --W: min(88vw, 400px);
-    --EH: calc(var(--W) * .68);
+    --EH: calc(var(--W) * .78);
     --w0: calc(var(--W) - 32px);
     --w1: min(94vw, 480px);
     --t0: calc(50svh - var(--EH) / 2 + var(--EH) * .3);
@@ -305,9 +321,9 @@ main { position: relative; }
   .js .label {
     position: absolute;
     left: 50%;
-    bottom: 11%;
-    width: 46%;
-    padding: 8px 6px 9px;
+    bottom: 4%;
+    width: 42%;
+    padding: 6px 6px 7px;
     transform: translateX(-50%) rotate(-1.5deg);
     text-align: center;
     --ink: #20332b;
@@ -335,37 +351,106 @@ main { position: relative; }
   .js .label b {
     display: block;
     font-family: var(--display);
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
     font-style: italic;
     font-weight: 600;
-    font-size: clamp(1.6rem, 7.4vw, 2.2rem);
+    font-size: clamp(1.35rem, 6.2vw, 1.85rem);
     line-height: 1;
     color: var(--berry);
   }
 
   .js .label span {
     display: block;
-    margin-top: 3px;
-    font-size: .74rem;
+    margin-top: 2px;
+    font-size: .72rem;
     color: var(--ink-soft);
   }
 
   .js .seal {
     position: absolute;
     z-index: 6;
-    left: calc(50% - 23px);
-    top: calc(50svh - var(--EH) / 2 + var(--EH) * .585 - 23px);
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    color: var(--berry-deep);
-    background: radial-gradient(circle at 35% 30%, #f3dc9a 0%, var(--gold) 45%, var(--gold-deep) 100%);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .15);
-    transform: translateY(var(--drop)) scale(calc(1 + var(--f) * .4));
-    opacity: max(0, calc(1 - var(--f) * 5));
-    pointer-events: none;
+    left: calc(50% - var(--W) * .21);
+    top: calc(50svh - var(--EH) / 2 + var(--EH) * .585 - 32px);
+    width: calc(var(--W) * .42);
+    height: 64px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    /* 덮개 끝이 그리는 호를 따라 올라가며, 덮개와 함께 뒤집혀요 */
+    transform:
+      translateY(var(--drop))
+      translateY(calc(var(--EH) * .585 * (cos(var(--f) * 180deg) - 1)))
+      perspective(800px)
+      rotateX(calc(var(--f) * -180deg));
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .js .seal svg { position: absolute; inset: 11px; width: 24px; height: 24px; }
+  .js .stage.open .seal { z-index: 2; pointer-events: none; }
+  .js .stage.open .seal::before { display: none; }
+
+  .js .seal:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+
+  .js .seal .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45));
+    opacity: clamp(0, calc(1 - (var(--f) - .78) * 4.5), 1);
+  }
+
+  /* 날짜가 적힌 종이 스티커: 덮개 끝에서 봉투 몸통까지 걸쳐 붙어요 */
+  .js .seal .face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background:
+      linear-gradient(115deg, rgba(255,255,255,.55) 0 18%, transparent 18% 100%),
+      #f1e7cf;
+    box-shadow:
+      inset 0 0 0 1px rgba(154, 122, 50, .8),
+      inset 0 0 0 4px #f1e7cf,
+      inset 0 0 0 5px rgba(154, 122, 50, .55);
+    --rot: -4deg;
+  }
+  .js .seal .front { transform: rotate(var(--rot)); }
+  .js .seal .back { transform: rotateX(180deg) rotate(var(--rot)); background: #e3d6b6; }
+  .js .seal .face b {
+    display: block;
+    font-family: var(--display);
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.35rem, 6.2vw, 1.85rem);
+    line-height: 1;
+    color: #a82a36;
+  }
+  .js .seal .date {
+    display: block;
+    margin-top: 3px;
+    font-size: .72rem;
+    line-height: 1.1;
+    color: #5b665f;
+    white-space: nowrap;
+  }
+
+  /* 눌러보라는 신호: 스티커 둘레로 번지는 금빛 테두리 */
+  .js .seal::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 1.5px solid var(--gold);
+    border-radius: 7px;
+    opacity: 0;
+    animation: ring 2.4s ease-out infinite;
+    pointer-events: none;
+  }
 
   .js .hint {
     position: absolute;
@@ -387,16 +472,14 @@ main { position: relative; }
     animation: nudge 1.6s ease-in-out infinite;
   }
 
-  .js .seal { animation: pulse 2s ease-out infinite; }
-
   @keyframes nudge {
     0%, 100% { transform: translateY(0); opacity: .6; }
     50% { transform: translateY(8px); opacity: 1; }
   }
 
-  @keyframes pulse {
-    0% { box-shadow: 0 3px 8px rgba(0,0,0,.4), 0 0 0 0 rgba(217,178,95,.55); }
-    70%, 100% { box-shadow: 0 3px 8px rgba(0,0,0,.4), 0 0 0 16px rgba(217,178,95,0); }
+  @keyframes ring {
+    0% { opacity: .75; transform: scale(1); }
+    80%, 100% { opacity: 0; transform: scale(1.5); }
   }
 
   .js .card {

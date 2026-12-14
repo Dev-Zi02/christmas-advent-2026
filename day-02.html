@@ -12,7 +12,13 @@
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e3a6"/><stop offset=".55" stop-color="#d9b25f"/><stop offset="1" stop-color="#a98530"/>
+    </linearGradient>
+  </defs>
   <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></symbol>
+  <symbol id="fir" viewBox="0 0 24 28"><path d="M12 2L6.5 10H9.5L4.5 17H8.5L2.5 24H21.5L15.5 17H19.5L14.5 10H17.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 24V27" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
 </svg>
 
 <main>
@@ -31,9 +37,9 @@
 
       <article class="card">
         <div class="card-in">
-          <svg class="star" aria-hidden="true"><use href="#star"/></svg>
+          <svg class="fir" aria-hidden="true"><use href="#fir"/></svg>
           <p class="day">DAY-2</p>
-          <p class="until">성탄까지 2일</p>
+          <p class="until">12월 23일</p>
           <h1>묵상 제목</h1>
           <p class="verse">말씀 구절이 들어갈 자리예요.</p>
           <p class="ref">책 장:절</p>
@@ -51,10 +57,9 @@
             <polyline points="0,300 220,160 440,300" vector-effect="non-scaling-stroke"/>
           </g>
         </svg>
-        <button type="button" class="label" aria-label="카드 열기"><b>DAY-2</b><span>12월 23일</span></button>
       </div>
 
-      <div class="seal" aria-hidden="true"><svg><use href="#star"/></svg></div>
+      <button type="button" class="seal" aria-label="카드 열기"><span class="face front"><b>DAY-2</b><span class="date">12월 23일</span></span><span class="face back"></span></button>
 
       <div class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l7 7 7-7"/></svg></div>
     </div>
@@ -69,9 +74,6 @@
 
     <h2>오늘의 기도</h2>
     <p class="todo">기도문을 여기에 적어요.</p>
-
-    <div class="orn" aria-hidden="true"><svg><use href="#star"/></svg></div>
-    <p class="signoff">성탄까지 2일</p>
   </div>
   <div class="page-end"></div>
 </main>
