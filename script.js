@@ -70,8 +70,7 @@
     requestAnimationFrame(step);
   };
 
-  const label = stage.querySelector(".label");
-  if (label) label.addEventListener("click", openCard);
+  stage.querySelectorAll(".label, .seal").forEach((el) => el.addEventListener("click", openCard));
 
   window.addEventListener("scroll", readScroll, { passive: true });
   window.addEventListener("resize", readScroll);
