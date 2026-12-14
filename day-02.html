@@ -39,10 +39,10 @@
         <div class="card-in">
           <svg class="fir" aria-hidden="true"><use href="#fir"/></svg>
           <p class="day">DAY-2</p>
-          <p class="until">12월 23일</p>
-          <h1>묵상 제목</h1>
-          <p class="verse">말씀 구절이 들어갈 자리예요.</p>
-          <p class="ref">책 장:절</p>
+          <p class="until"><span data-l="ko">12월 23일</span><span data-l="es">23 de diciembre</span></p>
+          <h1><span data-l="ko">곧 공개돼요</span><span data-l="es">Próximamente</span></h1>
+          <p class="verse"><span data-l="ko">조금만 기다려 주세요. 준비가 끝나면 이곳에서 만나요.</span><span data-l="es">Espera un poquito. Nos vemos aquí muy pronto.</span></p>
+          <p class="ref"><span data-l="ko">Coming soon</span><span data-l="es">Coming soon</span></p>
         </div>
       </article>
 
@@ -59,21 +59,35 @@
         </svg>
       </div>
 
-      <button type="button" class="seal" aria-label="카드 열기"><span class="face front"><b>DAY-2</b><span class="date">12월 23일</span></span><span class="face back"></span></button>
+      <button type="button" class="seal" aria-label="카드 열기"><span class="face front"><b>DAY-2</b><span class="date"><span data-l="ko">12월 23일</span><span data-l="es">23 dic</span></span></span><span class="face back"></span></button>
 
       <div class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l7 7 7-7"/></svg></div>
     </div>
   </section>
 
-  <div class="letter">
-    <h2>묵상</h2>
-    <p class="todo">묵상 내용을 여기에 적어요.</p>
-    <p class="todo">문단은 필요한 만큼 추가할 수 있어요.</p>
-
-    <div class="orn" aria-hidden="true"><svg><use href="#star"/></svg></div>
-
-    <h2>오늘의 기도</h2>
-    <p class="todo">기도문을 여기에 적어요.</p>
+  <div class="letter" data-l="ko" lang="ko">
+    <div class="lang" role="group" aria-label="언어 선택 · Idioma">
+      <span class="lang-label" aria-hidden="true">읽을 언어 · Idioma</span>
+      <div class="lang-btns">
+        <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">Español</button>
+      </div>
+    </div>
+    <h2>곧 공개돼요</h2>
+    <p>이 날의 이야기는 아직 준비 중이에요.</p>
+    <p>날짜가 되면 이곳에서 만나요. 조금만 기다려 주세요!</p>
+  </div>
+  <div class="letter" data-l="es" lang="es">
+    <div class="lang" role="group" aria-label="언어 선택 · Idioma">
+      <span class="lang-label" aria-hidden="true">읽을 언어 · Idioma</span>
+      <div class="lang-btns">
+        <button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" data-set-lang="es" aria-pressed="true">Español</button>
+      </div>
+    </div>
+    <h2>Próximamente</h2>
+    <p>La historia de este día todavía se está preparando.</p>
+    <p>Nos vemos aquí cuando llegue la fecha. ¡Espera un poquito!</p>
   </div>
   <div class="page-end"></div>
 </main>
