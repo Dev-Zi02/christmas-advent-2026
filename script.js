@@ -103,3 +103,57 @@
   shown = target;
   render();
 })();
+
+// 아멘: 기기당 하루 한 번, 함께 아멘 한 사람 수를 보여줘요
+(() => {
+  const blocks = document.querySelectorAll(".amen[data-day]");
+  if (!blocks.length) return;
+  const URL = "https://yesybhvfqlyepokmojwd.supabase.co/rest/v1/rpc/";
+  const KEY = "sb_publishable_i52ffOKR6gfTV6Tjq3ChgA_LDZYgVrW";
+  const day = Number(blocks[0].dataset.day);
+  const mark = "amen-" + day;
+  const text = {
+    ko: (n) => (n <= 1 ? "오늘 가장 먼저 아멘 했어요" : `오늘 ${n}명이 함께 아멘 했어요`),
+    es: (n) => (n <= 1 ? "Eres la primera persona en decir amén hoy" : `${n} personas han dicho amén hoy`),
+    err: { ko: "잠시 후 다시 눌러 주세요", es: "Inténtalo de nuevo en un momento" },
+  };
+
+  const call = (fn) =>
+    fetch(URL + fn, {
+      method: "POST",
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_day: day }),
+    }).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+
+  const show = (n) =>
+    blocks.forEach((b) => {
+      const l = b.closest("[data-l]").dataset.l;
+      b.querySelector(".amen-btn").setAttribute("aria-pressed", "true");
+      b.querySelector(".amen-note").textContent = text[l](n);
+    });
+
+  let done = false;
+  try { done = localStorage.getItem(mark) === "1"; } catch (e) {}
+  if (done) call("christmas_amen_get").then(show).catch(() => show(1));
+
+  blocks.forEach((b) =>
+    b.querySelector(".amen-btn").addEventListener("click", () => {
+      if (done) return;
+      done = true;
+      call("christmas_amen_add")
+        .then((n) => {
+          try { localStorage.setItem(mark, "1"); } catch (e) {}
+          show(n);
+        })
+        .catch(() => {
+          done = false;
+          blocks.forEach((x) => {
+            x.querySelector(".amen-note").textContent = text.err[x.closest("[data-l]").dataset.l];
+          });
+        });
+    })
+  );
+})();
