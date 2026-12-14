@@ -522,43 +522,40 @@ html[data-lang="ko"] .letter[data-l="ko"], html:not([data-lang]) .letter[data-l=
 html[data-lang="es"] .letter[data-l="es"] { display: block; }
 [data-l="es"] { word-break: normal; hyphens: auto; }
 
-.lang {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin: 14px auto 0;
-  position: relative;
-  z-index: 7;
+/* 본문 맨 위 언어 선택: 크고 분명한 두 칸짜리 버튼 */
+.letter .lang { margin: 20px 0 4px; text-align: center; }
+
+.lang-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
 }
 
-.lang button {
-  appearance: none;
-  min-height: 40px;
-  padding: 6px 16px;
-  border: 1px solid rgba(217, 178, 95, .6);
+.lang-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1.5px solid var(--gold-deep);
   border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang-btns button {
+  appearance: none;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
   background: transparent;
-  color: var(--gold);
+  color: var(--ink);
   font: inherit;
-  font-size: .9rem;
+  font-size: 1.05rem;
   line-height: 1.2;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition: background .2s ease, color .2s ease;
 }
 
-.lang button[aria-pressed="true"] { background: var(--gold); color: var(--pine-1); font-weight: 700; }
-.lang button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-@media (prefers-reduced-motion: no-preference) and (min-height: 481px) {
-  .js .lang {
-    position: absolute;
-    left: 0;
-    right: 0;
-    margin: 0;
-    top: calc(50svh + var(--EH) / 2 + 22px);
-    opacity: max(0, calc(1 - var(--p) * 9));
-    pointer-events: auto;
-  }
-  .js .stage.open .lang { pointer-events: none; }
-  .js .hint { top: calc(50svh + var(--EH) / 2 + 84px); }
-}
+.lang-btns button + button { border-left: 1.5px solid var(--gold-deep); }
+.lang-btns button[aria-pressed="true"] { background: var(--gold); color: var(--pine-1); font-weight: 700; }
+.lang-btns button:focus-visible { outline: 2px solid var(--berry); outline-offset: -4px; }
