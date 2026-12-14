@@ -513,3 +513,52 @@ main { position: relative; }
     opacity: clamp(0, calc((var(--e) - .55) * 2.5), 1);
   }
 }
+
+/* ---------- 언어 선택 (한국어 / Español) ---------- */
+[data-l] { display: none; }
+html[data-lang="ko"] [data-l="ko"], html:not([data-lang]) [data-l="ko"],
+html[data-lang="es"] [data-l="es"] { display: inline; }
+html[data-lang="ko"] .letter[data-l="ko"], html:not([data-lang]) .letter[data-l="ko"],
+html[data-lang="es"] .letter[data-l="es"] { display: block; }
+[data-l="es"] { word-break: normal; hyphens: auto; }
+
+.lang {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 14px auto 0;
+  position: relative;
+  z-index: 7;
+}
+
+.lang button {
+  appearance: none;
+  min-height: 40px;
+  padding: 6px 16px;
+  border: 1px solid rgba(217, 178, 95, .6);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-size: .9rem;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lang button[aria-pressed="true"] { background: var(--gold); color: var(--pine-1); font-weight: 700; }
+.lang button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 481px) {
+  .js .lang {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0;
+    top: calc(50svh + var(--EH) / 2 + 22px);
+    opacity: max(0, calc(1 - var(--p) * 9));
+    pointer-events: auto;
+  }
+  .js .stage.open .lang { pointer-events: none; }
+  .js .hint { top: calc(50svh + var(--EH) / 2 + 84px); }
+}

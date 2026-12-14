@@ -1,4 +1,27 @@
 (() => {
+  // 언어 선택: ?lang=es 또는 마지막 선택을 기억해요
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll("[data-set-lang]");
+  if (!buttons.length) return;
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  const q = new URLSearchParams(location.search).get("lang");
+  const apply = (l) => {
+    if (l !== "ko" && l !== "es") l = "ko";
+    root.dataset.lang = l;
+    root.lang = l;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === l)));
+  };
+  apply(q || saved || "ko");
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      apply(b.dataset.setLang);
+      try { localStorage.setItem("lang", b.dataset.setLang); } catch (e) {}
+    })
+  );
+})();
+
+(() => {
   const root = document.documentElement;
   root.classList.add("js");
 
