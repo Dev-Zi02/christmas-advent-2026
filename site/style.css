@@ -1,0 +1,97 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #141c33; color: #fdf6e9; font-family: "Gowun Dodum", sans-serif; word-break: keep-all; overflow-x: hidden; }
+
+section {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4svh; padding: 8svh max(24px, calc(50% - 215px));
+  position: relative;
+}
+section img { display: block; max-width: 100%; height: auto; }
+
+/* 배경 흐름: 밤 → 따뜻함 → 어둠 → 새벽 → 빛 */
+.cream { background: #fbf5ea; }
+.rose  { background: #fbe3dc; }
+.night { background: #141c33; }
+.deep  { background: linear-gradient(#141c33, #080b17 50%, #141c33); }
+.dawn  { background: linear-gradient(#141c33 0, #6d4f6b 18%, #f2b880 38%, #fdeecb 55%); }
+.gold  { background: #fdeecb; }
+.ink { filter: invert(1) sepia(.18); }   /* 어두운 배경에서는 흰 잉크 */
+
+.w40 { width: 40%; } .w45 { width: 45%; } .w50 { width: 50%; } .w60 { width: 60%; }
+.w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; } .w100 { width: 100%; }
+
+/* 스크롤 등장 */
+.js .r { opacity: 0; translate: 0 36px; transition: opacity .9s ease, translate .9s cubic-bezier(.2,.7,.2,1), scale .9s cubic-bezier(.2,1.4,.4,1); transition-delay: var(--d, 0s); }
+.js .r.pop { translate: 0 0; scale: .7; }
+.js .r.drop { translate: 0 -40px; }
+.js .r.still { translate: 0 0; }
+.js .r.in { opacity: 1; translate: 0 0; scale: 1; }
+.late { --extra: .5s; }
+
+.float { animation: float 4s ease-in-out infinite; }
+.beat  { animation: beat 3s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes beat  { 50% { transform: scale(1.04); } }
+
+/* 표지 */
+.cover h1 { width: 90%; filter: invert(1) sepia(.18); }
+.cover h1 img { width: 100%; }
+.tag { letter-spacing: .08em; color: #f3cf7a; font-size: .95rem; }
+.door { width: 112px; height: 132px; border: 3px solid #f3cf7a; border-radius: 56px 56px 8px 8px; display: grid; place-items: center; font-size: 3.4rem; color: #f3cf7a; box-shadow: 0 0 40px #f3cf7a55, inset 0 0 24px #f3cf7a33; }
+.hint { font-size: .9rem; opacity: .7; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hint i { width: 12px; height: 12px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; animation: float 1.6s ease-in-out infinite; }
+
+/* 간격: 하나님과 사람이 점점 멀어진다 */
+.gap { width: 100%; height: 32svh; position: relative; }
+.gap img { position: absolute; transition: transform 2.2s cubic-bezier(.5,0,.2,1) .4s; }
+.gap .god { width: 46%; right: 0; top: 0; transform: translate(-45%, 45%); }
+.gap .girl { width: 24%; left: 0; bottom: 0; transform: translate(130%, -55%); }
+.gap b { position: absolute; left: 8%; right: 8%; top: 50%; border-top: 3px dashed #fdf6e955; rotate: 24deg; scale: 0 1; transition: scale 1.2s ease 1.6s; }
+.gap.in img { transform: none; }
+.gap.in b { scale: 1 1; }
+
+/* 십자가 빛 */
+.glow { position: relative; width: 65%; }
+.glow img { position: relative; width: 100%; }
+.glow::before { content: ""; position: absolute; inset: -35%; background: radial-gradient(#fff 0, #ffe9a6cc 30%, transparent 68%); animation: beat 3.2s ease-in-out infinite; }
+
+/* 부활: ‘죽음’이 갈라지고 예수님이 일어난다 */
+.rise { display: flex; align-items: center; justify-content: center; width: 100%; }
+.rise img { transition: transform 1.2s cubic-bezier(.3,1.5,.4,1) .6s, opacity .8s .6s; }
+.rise .left { width: 24%; transform: translateX(65%) rotate(0deg); }
+.rise .right { width: 25%; transform: translateX(-65%); }
+.rise .jesus { width: 42%; opacity: 0; transform: translateY(50px) scale(.4); }
+.rise.in .left { transform: rotate(-18deg); }
+.rise.in .right { transform: rotate(18deg); }
+.rise.in .jesus { opacity: 1; transform: none; }
+
+/* 문 두드리기 */
+.knock.in { animation: knock 2.4s ease-in-out 1s 3; }
+@keyframes knock { 6%, 14% { transform: translateX(5px); } 10%, 18% { transform: translateX(-3px); } 22% { transform: none; } }
+
+/* 마무리 */
+.next { font-size: 1.35rem; line-height: 1.8; text-align: center; color: #f3cf7a; }
+.again { color: inherit; border: 1px solid #fdf6e966; border-radius: 99px; padding: 14px 26px; text-decoration: none; }
+footer { padding: 40px 24px calc(40px + env(safe-area-inset-bottom)); text-align: center; font-size: .75rem; line-height: 1.8; color: #fdf6e999; background: #0b1020; display: grid; gap: 10px; }
+
+.progress { position: fixed; z-index: 3; top: 0; left: 0; height: 3px; width: 100%; background: #e8a13a; transform-origin: left; transform: scaleX(0); }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; transition: opacity .8s; }
+.heart { position: absolute; bottom: 0; color: #e2756b; pointer-events: none; animation: rise linear infinite; opacity: 0; }
+@keyframes rise { 10% { opacity: .7; } to { transform: translateY(-90svh) rotate(20deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { animation: none !important; transition: none !important; }
+  #snow, .heart { display: none; }
+}
+
+/* 작은 손글씨는 두 줄로 크게 */
+.ask { width: 100%; display: grid; justify-items: center; gap: 6px; }
+.ask img:first-child { width: 66%; }
+.ask img:last-child { width: 72%; }
+.ask.ink img:first-child { width: 64%; }
+.ask.ink img:last-child { width: 86%; }
+.finale .next { color: #8a3d34; }
+.finale .again { color: #5a3a34; border-color: #5a3a3466; }

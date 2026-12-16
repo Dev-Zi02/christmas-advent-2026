@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>당신을 위한 좋은 소식 · 어드벤트 캘린더 첫 번째</title>
+<meta name="description" content="당신을 위한 좋은 소식이 있어요.">
+<meta property="og:title" content="당신을 위한 좋은 소식이 있어요">
+<meta property="og:description" content="크리스마스 어드벤트 캘린더, 첫 번째 이야기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main>
+  <section class="night cover">
+    <p class="tag r">크리스마스 어드벤트 캘린더 · 첫 번째</p>
+    <div class="door r pop" aria-hidden="true"><span>1</span></div>
+    <h1 class="r"><img src="img/cover.webp" width="400" height="138" alt="당신을 위한 좋은 소식이 있어요."></h1>
+    <p class="hint r">아래로 천천히 내려보세요<i></i></p>
+  </section>
+
+  <section class="cream">
+    <img class="r pop w70 float" src="img/love-art.webp" alt="">
+    <img class="r w100" src="img/love-text.webp" alt="바로 당신을 영원토록 사랑하는 분이 있다는 거예요.">
+  </section>
+
+  <section class="cream">
+    <img class="r w50" src="img/gift-art.webp" alt="">
+    <img class="r w80" src="img/gift-text.webp" alt="하나님은 당신을 정말 사랑하셔서 예수님을 보내셨어요.">
+    <img class="r w80" src="img/gift-why.webp" alt="왜냐하면 당신이 생명을 얻고, 더 풍성히 얻게 하기 위해서예요.">
+    <p class="r ask late" role="img" aria-label="그런데 왜, 이 생명을 누릴 수 없을까요?"><img src="img/gift-ask-1.webp" alt=""><img src="img/gift-ask-2.webp" alt=""></p>
+  </section>
+
+  <section class="night">
+    <img class="r pop w70 ink" src="img/sin-title.webp" alt="죄 때문이에요.">
+    <img class="r drop w45 ink" src="img/sin-art.webp" alt="">
+    <img class="r w90 ink" src="img/sin-text.webp" alt="원래 우리는 하나님과 사귀며 살도록 창조되었지만, 자기 마음대로 살려고 했기 때문에 하나님과 사귐을 잃게 되었어요.">
+  </section>
+
+  <section class="night">
+    <img class="r w40 ink" src="img/sad-art.webp" alt="">
+    <img class="r w100 ink" src="img/sad-text.webp" alt="그래서 하나님의 사랑과 계획을 알 수 없고, 또 체험할 수 없어요.">
+    <img class="r w100 ink" src="img/sad-death.webp" alt="죄의 결과는 사망이에요. 그건 바로 하나님으로부터 떠나 하나님과 교제할 수 없는 상태를 말해요.">
+  </section>
+
+  <section class="night deep">
+    <img class="r w80 ink" src="img/holy-text.webp" alt="하나님은 거룩하셔서 죄에 빠진 사람과 함께 할 수 없어요.">
+    <div class="gap r still">
+      <img class="god ink" src="img/holy-god.webp" alt="">
+      <b></b>
+      <img class="girl ink" src="img/holy-girl.webp" alt="">
+    </div>
+    <img class="r w90 ink" src="img/holy-gap.webp" alt="그래서 둘 사이에 큰 간격이 생겼답니다.">
+    <p class="r ask ink late" role="img" aria-label="이 간격을 이어주는 유일한 길이 하나 있어요."><img src="img/holy-way-1.webp" alt=""><img src="img/holy-way-2.webp" alt=""></p>
+  </section>
+
+  <section class="dawn">
+    <img class="r w100" src="img/cross-title.webp" alt="그건 바로 예수 그리스도입니다.">
+    <div class="glow r pop"><img src="img/cross.webp" alt="빛나는 십자가"></div>
+    <img class="r w100" src="img/cross-text.webp" alt="당신은 예수 그리스도를 통해 하나님의 사랑과 계획을 알고, 체험하게 되어요.">
+  </section>
+
+  <section class="gold">
+    <img class="r w100" src="img/rise-text.webp" alt="예수님은 우리 죄를 해결하기 위해 우리 대신 죽으시고 죽음에서 다시 살아나셨어요!">
+    <div class="rise r still">
+      <img class="left" src="img/rise-left.webp" alt="">
+      <img class="jesus" src="img/rise-jesus.webp" alt="‘죽음’을 깨뜨리고 일어나신 예수님">
+      <img class="right" src="img/rise-right.webp" alt="">
+    </div>
+    <img class="r w90 late" src="img/rise-power.webp" alt="죽음을 이길 만한 능력이 있다는 걸 우리에게 보이신 거예요.">
+  </section>
+
+  <section class="cream">
+    <img class="r w100" src="img/way-title.webp" alt="예수 그리스도만이 하나님께 이르는 유일한 길이에요.">
+    <img class="r pop w100" src="img/way-art.webp" alt="십자가를 사이에 두고 손을 잡은 사람과 하나님. 내가 바로 길이요, 진리요, 생명이다. 나를 통하지 않고는 아버지께로 올 사람이 없다.">
+  </section>
+
+  <section class="cream">
+    <img class="r w80" src="img/pray-text.webp" alt="당신은 예수 그리스도를 마음에 모실 수 있어요. 당신이 원하기만 하면요.">
+    <img class="r pop w100" src="img/pray-art.webp" alt="예수님, 나의 주인이 되어 주세요.">
+    <img class="r w80" src="img/pray-say.webp" alt="하고 이야기해 보세요.">
+  </section>
+
+  <section class="cream">
+    <img class="r w80" src="img/knock-title.webp" alt="예수 그리스도께서 말씀하세요.">
+    <img class="r w100" src="img/knock-word.webp" alt="보아라! 내가 문 앞에 서서 이렇게 두드리고 있다. 만일 누구든지 내 음성을 듣고 문을 열면, 내가 그에게로 들어가 그와 함께 먹고, 그도 나와 함께 먹을 것이다.">
+    <img class="r w100 knock" src="img/knock-scene.webp" alt="똑똑, 문 두드리는 소리. 문을 열자 예수님이 서 계세요.">
+  </section>
+
+  <section class="rose" data-hearts>
+    <img class="r w80" src="img/invite-q.webp" alt="하나님의 사랑과 계획 안에 함께 하실래요?">
+    <img class="r pop w80" src="img/invite.webp" alt="하나님과 함께하는 풍성한 삶으로 당신을 초대해요.">
+  </section>
+
+  <section class="night ending">
+    <img class="r w60 ink" src="img/beauty-god.webp" alt="하나님은 모든 것을 그분의 때에 아름답게 만드셨어요.">
+    <img class="r w100 ink" src="img/beauty-you.webp" alt="당신의 참 아름다움을 하나님 안에서 발견하게 되길요.">
+  </section>
+
+  <section class="rose finale" data-hearts>
+    <img class="r pop w100 beat" src="img/hug.webp" alt="사람들을 두 팔로 꼭 안고 웃으시는 하나님">
+    <p class="next r">크리스마스까지,<br>하루에 하나씩 함께 열어봐요.</p>
+    <a class="again r" href="#top">처음부터 다시 보기</a>
+  </section>
+</main>
+
+<footer>
+  <p>CCC 사영리를 기초로 만든 ‘쉬운 사영리’</p>
+  <p>그린이 리밍 · 인스타 _rimming_ · yljung900@gmail.com<br>함께 수고한 이 대길교회 청년부</p>
+  <p>ⓒ 2017. rimming. All rights reserved.<br>무단수정금지 / 무단배포대환영</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
