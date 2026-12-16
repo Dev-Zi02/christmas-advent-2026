@@ -32,6 +32,32 @@
     "(prefers-reduced-motion: no-preference) and (min-height: 481px)"
   );
 
+  // 스티커를 세로 조각 8개로 나눠요 (뜯길 때 휘어지는 책장 효과)
+  const seal = stage.querySelector(".seal");
+  const face = seal && seal.querySelector(".front");
+  if (face) {
+    const N = 8;
+    const chain = document.createElement("div");
+    chain.className = "chain";
+    let parent = chain;
+    for (let i = 0; i < N; i++) {
+      const sl = document.createElement("div");
+      sl.className = "sl";
+      const f = document.createElement("div");
+      f.className = "sl-f";
+      const c = face.cloneNode(true);
+      c.style.left = -(N - 1 - i) * 100 + "%";
+      c.style.width = N * 100 + "%";
+      f.appendChild(c);
+      const b = document.createElement("div");
+      b.className = "sl-b";
+      sl.append(f, b);
+      parent.appendChild(sl);
+      parent = sl;
+    }
+    seal.replaceChildren(chain);
+  }
+
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const smooth = (t) => t * t * (3 - 2 * t);
 
@@ -43,12 +69,15 @@
 
   function render() {
     // 1단계: 봉투 덮개가 열림 / 2단계: 카드가 올라와 화면을 채움
-    const f = smooth(clamp(shown / 0.28));
-    const e = smooth(clamp((shown - 0.25) / 0.6));
+    const s = smooth(clamp(shown / 0.2));
+    const f = smooth(clamp((shown - 0.18) / 0.2));
+    const e = smooth(clamp((shown - 0.35) / 0.55));
 
     stage.style.setProperty("--p", shown.toFixed(4));
+    stage.style.setProperty("--s", s.toFixed(4));
     stage.style.setProperty("--f", f.toFixed(4));
     stage.style.setProperty("--e", e.toFixed(4));
+    stage.classList.toggle("peeled", s > 0.1);
     stage.classList.toggle("open", f > 0.5);
   }
 
@@ -76,13 +105,14 @@
   }
 
   // 스티커를 누르면 카드가 완전히 열릴 때까지 천천히 내려가요
-  const DURATION = 3200;
-  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const DURATION = 5000;
+  // 누르자마자 바로 움직이기 시작하고, 끝으로 갈수록 부드럽게 느려져요
+  const easeInOut = (t) => Math.sin((t * Math.PI) / 2);
 
   const openCard = () => {
     const range = stage.offsetHeight - window.innerHeight;
     const start = window.scrollY;
-    const end = stage.getBoundingClientRect().top + start + range * 0.9;
+    const end = stage.getBoundingClientRect().top + start + range * 0.92;
     const t0 = performance.now();
 
     const step = (now) => {

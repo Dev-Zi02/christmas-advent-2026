@@ -275,6 +275,7 @@ main { position: relative; }
     --h0: calc(var(--EH) * .6);
     --p: 0;
     --f: 0;
+    --s: 0;
     --e: 0;
     --drop: calc(var(--e) * 80svh);
     height: 360svh;
@@ -401,17 +402,12 @@ main { position: relative; }
     background: none;
     cursor: pointer;
     transform-style: preserve-3d;
-    /* 덮개 끝이 그리는 호를 따라 올라가며, 덮개와 함께 뒤집혀요 */
-    transform:
-      translateY(var(--drop))
-      translateY(calc(var(--EH) * .585 * (cos(var(--f) * 180deg) - 1)))
-      perspective(800px)
-      rotateX(calc(var(--f) * -180deg));
+    transform: translateY(var(--drop)) perspective(700px);
     -webkit-tap-highlight-color: transparent;
   }
 
-  .js .stage.open .seal { z-index: 2; pointer-events: none; }
-  .js .stage.open .seal::before { display: none; }
+  .js .stage.peeled .seal { pointer-events: none; }
+  .js .stage.peeled .seal::before { display: none; }
 
   .js .seal:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 
@@ -421,7 +417,7 @@ main { position: relative; }
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45));
-    opacity: clamp(0, calc(1 - (var(--f) - .78) * 4.5), 1);
+    opacity: clamp(0, calc(1 - (var(--s) - .8) * 5), 1);
   }
 
   /* 날짜가 적힌 종이 스티커: 덮개 끝에서 봉투 몸통까지 걸쳐 붙어요 */
@@ -440,8 +436,30 @@ main { position: relative; }
       inset 0 0 0 5px rgba(154, 122, 50, .55);
     --rot: -4deg;
   }
-  .js .seal .front { transform: rotate(var(--rot)); }
-  .js .seal .back { transform: rotateX(180deg) rotate(var(--rot)); background: #e3d6b6; }
+
+  /* 스티커를 세로 조각으로 나눠 이어 붙이고, 왼쪽 조각부터 조금씩 접어 휘어지며 넘어가게 해요 */
+  .js .seal .chain { position: absolute; inset: 0; transform: rotate(-4deg); transform-style: preserve-3d; }
+  .js .seal .sl {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    left: -100%;
+    width: 100%;
+    transform-origin: 100% 50%;
+    transform-style: preserve-3d;
+    transform: rotateY(calc(var(--s) * 26deg));
+  }
+  .js .seal .chain > .sl { left: 87.5%; width: 12.5%; transform: none; }
+  .js .seal .sl-f, .js .seal .sl-b {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    opacity: clamp(0, calc(1 - (var(--s) - .8) * 5), 1);
+  }
+  .js .seal .sl-b { transform: rotateY(180deg); background: #e3d6b6; }
+  .js .seal .sl-f .face { filter: none; transform: none; opacity: 1; right: auto; top: 0; height: 100%; }
   .js .seal .face b {
     display: block;
     font-family: var(--display);
