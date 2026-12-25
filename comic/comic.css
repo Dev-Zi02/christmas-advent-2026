@@ -28,7 +28,7 @@ html[lang="es"] .hand, html[lang="es"] .comic .t { font-family: var(--hand-es); 
 .night { background: var(--night); color: #fdf6e9; --bg: var(--night); --ink: #fdf6e9; }
 .deep  { background: linear-gradient(#141c33, #080b17 50%, #141c33); }
 .dawn  { background: linear-gradient(#141c33 0, #6d4f6b 18%, #f2b880 38%, #fdeecb 55%); --ink: #2b2522; }
-.dawn .t:first-child { color: #fdf6e9; }
+.dawn .set:first-child .t { color: #fdf6e9; }
 .gold  { background: #fdeecb; --bg: #fdeecb; }
 .ink { filter: invert(1) sepia(.18); }   /* 어두운 배경에서는 흰 잉크 */
 
@@ -231,3 +231,31 @@ html[lang="es"] .door-cap { font-size: clamp(1.3rem, 5.6vw, 1.6rem); }
 /* 마지막 장면: 그림과 "메리 크리스마스!"를 붙이고, 분홍 한가운데에 오도록 위아래를 비워요 */
 .comic section.finale { gap: 4svh; padding-top: 34svh; padding-bottom: 30svh; }
 html[lang="es"] .comic .finale .t.xl { font-size: clamp(2.3rem, 10vw, 2.9rem); }
+
+/* ---------- 한 세트씩 화면을 채우며 넘어가요 ---------- */
+.js .comic section { gap: 0; padding: 0 max(24px, calc(50% - 215px)); min-height: 0; justify-content: flex-start; }
+.js .comic .set { width: 100%; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5svh; padding: 10svh 0; }
+.js .comic .pull { margin-bottom: 0; }
+.js .comic section.pause, .js .comic section.hold, .js .comic section.finale { padding-top: 0; padding-bottom: 0; }
+.js .comic section.dawn.pause { background: linear-gradient(#141c33 0, #141c33 22%, #6d4f6b 38%, #f2b880 55%, #fdeecb 72%); }
+
+.again { font: inherit; background: #fff8; cursor: pointer; }
+.again:focus-visible { outline: 2px solid #8a3d34; outline-offset: 4px; }
+.toast { position: fixed; left: 50%; bottom: max(6svh, env(safe-area-inset-bottom)); translate: -50% 12px; margin: 0; padding: 10px 22px; border-radius: 99px; background: #2b2522ee; color: #fdf6e9; font-size: 1.15rem; opacity: 0; pointer-events: none; transition: opacity .3s, translate .3s; z-index: 5; }
+.toast.show { opacity: 1; translate: -50% 0; }
+
+/* 문을 눌러 보고 싶어지도록: 손잡이에서 파문이 퍼지고, 문틈의 빛이 숨 쉬듯 일렁여요 */
+.door-cap { font-size: clamp(1rem, 4.2vw, 1.2rem); opacity: .8; }
+html[lang="es"] .door-cap { font-size: clamp(.95rem, 4vw, 1.1rem); }
+.door-btn .knob::before, .door-btn .knob::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #fff3c4; animation: c-ripple 2.2s ease-out infinite; }
+.door-btn .knob::after { animation-delay: 1.1s; }
+@keyframes c-ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(4.2); opacity: 0; } }
+.door-btn .light { animation: c-breathe 2.6s ease-in-out infinite; }
+@keyframes c-breathe { 50% { filter: brightness(1.25); } }
+.door-btn .frame { transition: transform .3s; }
+.door-btn:hover .frame { transform: scale(1.03); }
+.door-btn:active .frame { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { .door-btn .knob::before, .door-btn .knob::after, .door-btn .light { animation: none; } }
+
+/* 안내 글은 문 바로 아래에 */
+.door-cap { bottom: auto; top: calc(50% + min(43.5vw, 187.5px) + 22px); }

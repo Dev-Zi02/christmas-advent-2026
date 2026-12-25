@@ -68,6 +68,129 @@
   if (!comic) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // 한 문장(또는 그림+문장)을 한 세트로 묶어요: 스크롤할 때마다 한 세트씩 화면을 채워요
+  comic.querySelectorAll("section").forEach((sec) => {
+    const all = sec.matches(".cover, .tight, .finale");
+    const kids = [...sec.children].filter((el) => !el.classList.contains("heart"));
+    let cur = null;
+    kids.forEach((el) => {
+      if (!cur) {
+        cur = document.createElement("div");
+        cur.className = "set";
+        sec.insertBefore(cur, el);
+      }
+      cur.append(el);
+      if (!all && !el.classList.contains("pull")) cur = null;
+    });
+  });
+  // 스크롤(휠·터치·키보드)을 한 번 감지하면 다음 세트가 정중앙에 오도록 슉 내려가요
+  const sets = [...comic.querySelectorAll(".set")];
+  const active = () => {
+    const r = comic.getBoundingClientRect();
+    return r.top <= 2 && r.bottom >= innerHeight - 2;
+  };
+  const centerY = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.top + scrollY + r.height / 2 - innerHeight / 2;
+  };
+  const nearest = () => {
+    let k = 0, best = Infinity;
+    sets.forEach((el, i) => {
+      const d = Math.abs(centerY(el) - scrollY);
+      if (d < best) { best = d; k = i; }
+    });
+    return k;
+  };
+  let busy = false, lastInput = 0;
+  const ease = (t) => 1 - Math.pow(1 - t, 4);   // 빠르게 출발해서 스윽 감속하며 멈춰요
+  const goTo = (i) => {
+    busy = true;
+    const from = scrollY, to = centerY(sets[i]);
+    const D = reduced ? 1 : 900;
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / D);
+      scrollTo(0, from + (to - from) * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+      else { scrollTo(0, to); busy = false; lastInput = performance.now(); }
+    };
+    requestAnimationFrame(step);
+  };
+  // 움직일 수 있으면 true (막아야 하는 입력)
+  const move = (dir) => {
+    if (!dir || !active()) return false;
+    if (busy) return true;
+    const i = nearest() + dir;
+    if (i < 0 || i >= sets.length) return false;   // 처음 위/끝 아래는 평소처럼 스크롤
+    goTo(i);
+    return true;
+  };
+  addEventListener("wheel", (e) => {
+    if (e.ctrlKey) return;
+    const now = performance.now();
+    const quiet = now - lastInput > 220;          // 트랙패드 관성 스크롤은 무시
+    lastInput = now;
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    const dir = Math.sign(dy);
+    if (busy) { e.preventDefault(); return; }
+    if (!dir || !active()) return;
+    const i = nearest() + dir;
+    if (i < 0 || i >= sets.length) return;        // 처음 위/끝 아래는 평소처럼 스크롤
+    e.preventDefault();                            // 아주 작은 움직임도 화면을 밀지 못하게 막아요
+    if (quiet && Math.abs(dy) >= 2) goTo(i);
+  }, { passive: false });
+  // 어떤 이유로든 중간에 멈추면(스크롤바, 터치 관성 등) 가장 가까운 세트의 정중앙으로 맞춰요
+  let settleT = 0, touching = false;
+  const settle = () => {
+    if (busy || touching || !active()) return;
+    const i = nearest();
+    if (Math.abs(centerY(sets[i]) - scrollY) > 1.5) goTo(i);
+  };
+  addEventListener("scroll", () => { clearTimeout(settleT); settleT = setTimeout(settle, 140); }, { passive: true });
+  addEventListener("resize", () => { clearTimeout(settleT); settleT = setTimeout(settle, 200); });
+  let ty = null, used = false;
+  addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; used = false; touching = true; }, { passive: true });
+  addEventListener("touchmove", (e) => {
+    if (busy) { e.preventDefault(); return; }
+    if (ty === null || !active()) return;
+    const d = ty - e.touches[0].clientY;
+    const dir = d > 0 ? 1 : -1;
+    const i = nearest() + dir;
+    if (i < 0 || i >= sets.length) return;
+    e.preventDefault();
+    if (!used && Math.abs(d) > 30) { used = true; move(dir); }   // 한 번 밀 때 한 칸만
+  }, { passive: false });
+  const tend = () => { ty = null; touching = false; clearTimeout(settleT); settleT = setTimeout(settle, 140); };
+  addEventListener("touchend", tend, { passive: true });
+  addEventListener("touchcancel", tend, { passive: true });
+  addEventListener("keydown", (e) => {
+    if (e.repeat) return;
+    const k = { ArrowDown: 1, PageDown: 1, " ": 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (k && !e.shiftKey && !/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName) && move(k)) e.preventDefault();
+  });
+
+  // 공유하기
+  const share = document.getElementById("share");
+  const toast = document.getElementById("toast");
+  if (share) share.addEventListener("click", async () => {
+    const url = location.origin + location.pathname;
+    const es = document.documentElement.lang === "es";
+    const title = es ? "Hay una buena noticia para ti" : "당신을 위한 좋은 소식";
+    try {
+      if (navigator.share) { await navigator.share({ title, url }); return; }
+      await navigator.clipboard.writeText(url);
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = url; document.body.append(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+      } catch (_) { return; }
+    }
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2200);
+  });
+
   // 스크롤 등장: 같은 순간에 보이는 조각은 차례대로
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
