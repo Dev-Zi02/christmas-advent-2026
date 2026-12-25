@@ -1,0 +1,211 @@
+/* 12월 25일: 만화 '쉬운 사영리' (한글: Hi Melody / 스페인어: Handlee) */
+.comic {
+  --ink: #2b2522;
+  --cream: #fbf5ea;
+  --night: #141c33;
+  --hand-ko: "Hi Melody", "Gaegu", "Gamja Flower", cursive;
+  --hand-es: "Handlee", "Patrick Hand", "Gaegu", cursive;
+  margin-top: 0;
+  overflow: hidden;
+  color: var(--ink);
+}
+.comic *, .comic *::before, .comic *::after { box-sizing: border-box; }
+
+.hand, .comic .t { font-family: var(--hand-ko); }
+html[lang="es"] .hand, html[lang="es"] .comic .t { font-family: var(--hand-es); }
+
+.comic section {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4svh; padding: 8svh max(24px, calc(50% - 215px));
+  position: relative;
+}
+.comic section img { display: block; max-width: 100%; height: auto; }
+
+/* 배경 흐름: 밤 → 따뜻함 → 어둠 → 새벽 → 빛 */
+.cream { background: var(--cream); --bg: var(--cream); }
+.rose  { background: #fbe3dc; --bg: #fbe3dc; }
+.night { background: var(--night); color: #fdf6e9; --bg: var(--night); --ink: #fdf6e9; }
+.deep  { background: linear-gradient(#141c33, #080b17 50%, #141c33); }
+.dawn  { background: linear-gradient(#141c33 0, #6d4f6b 18%, #f2b880 38%, #fdeecb 55%); --ink: #2b2522; }
+.dawn .t:first-child { color: #fdf6e9; }
+.gold  { background: #fdeecb; --bg: #fdeecb; }
+.ink { filter: invert(1) sepia(.18); }   /* 어두운 배경에서는 흰 잉크 */
+
+.w40 { width: 40%; } .w45 { width: 45%; } .w50 { width: 50%; } .w60 { width: 60%; }
+.w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; } .w100 { width: 100%; }
+
+/* 손글씨 글 */
+.comic .t {
+  margin: 0; width: 100%; text-align: center; color: var(--ink);
+  font-size: clamp(1.7rem, 7.2vw, 2.1rem); line-height: 1.55; text-wrap: balance;
+}
+html[lang="es"] .comic .t { font-size: clamp(1.3rem, 5.4vw, 1.6rem); line-height: 1.5; }
+.comic .t.lg { font-size: clamp(2.2rem, 9.6vw, 2.8rem); line-height: 1.45; }
+html[lang="es"] .comic .t.lg { font-size: clamp(1.7rem, 7.4vw, 2.1rem); }
+.comic .t.sm { font-size: clamp(1.4rem, 5.9vw, 1.65rem); opacity: .72; }
+html[lang="es"] .comic .t.sm { font-size: clamp(1.05rem, 4.3vw, 1.2rem); }
+.comic .t.quote { font-size: clamp(1.55rem, 6.5vw, 1.9rem); }
+html[lang="es"] .comic .t.quote { font-size: clamp(1.2rem, 5vw, 1.4rem); }
+.comic .t.left { text-align: left; }
+.comic .t b { font-weight: inherit; color: #c1443b; }
+.night .t b { color: #f3cf7a; }
+.comic [data-l="es"] { hyphens: manual; }
+
+/* 스크롤 등장 */
+.js .comic .r { opacity: 0; translate: 0 36px; transition: opacity .9s ease, translate .9s cubic-bezier(.2,.7,.2,1), scale .9s cubic-bezier(.2,1.4,.4,1); transition-delay: var(--d, 0s); }
+.js .comic .r.pop { translate: 0 0; scale: .7; }
+.js .comic .r.drop { translate: 0 -40px; }
+.js .comic .r.still { translate: 0 0; }
+.js .comic .r.in { opacity: 1; translate: 0 0; scale: 1; }
+
+.float { animation: c-float 4s ease-in-out infinite; }
+.beat  { animation: c-beat 3s ease-in-out infinite; }
+@keyframes c-float { 50% { transform: translateY(-10px); } }
+@keyframes c-beat  { 50% { transform: scale(1.04); } }
+
+/* 표지 */
+.cover .t { font-size: clamp(2.6rem, 11.5vw, 3.3rem); }
+html[lang="es"] .cover .t { font-size: clamp(2rem, 9vw, 2.6rem); }
+.tag { margin: 0; letter-spacing: .06em; color: #f3cf7a; font-size: .95rem; text-align: center; }
+.door { width: 112px; height: 132px; border: 3px solid #f3cf7a; border-radius: 56px 56px 8px 8px; display: grid; place-items: center; font-size: 3.2rem; line-height: 1; color: #f3cf7a; box-shadow: 0 0 40px #f3cf7a55, inset 0 0 24px #f3cf7a33; }
+.cue { margin: 0; font-size: .9rem; opacity: .7; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.cue i { width: 12px; height: 12px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; animation: c-float 1.6s ease-in-out infinite; }
+
+/* 간격: 하나님과 사람이 점점 멀어진다 */
+.gap { width: 100%; height: 32svh; position: relative; }
+.gap img { position: absolute; transition: transform 2.2s cubic-bezier(.5,0,.2,1) .4s; }
+.gap .god { width: 46%; right: 0; top: 0; transform: translate(-45%, 45%); }
+.gap .girl { width: 24%; left: 0; bottom: 0; transform: translate(130%, -55%); }
+.gap b { position: absolute; left: 8%; right: 8%; top: 50%; border-top: 3px dashed #fdf6e955; rotate: 24deg; scale: 0 1; transition: scale 1.2s ease 1.6s; }
+.gap.in img { transform: none; }
+.gap.in b { scale: 1 1; }
+
+/* 십자가 빛 */
+.glow { position: relative; width: 62%; }
+.glow img { position: relative; width: 100%; }
+.glow::before { content: ""; position: absolute; inset: -35%; background: radial-gradient(#fff 0, #ffe9a6cc 30%, transparent 68%); animation: c-beat 3.2s ease-in-out infinite; }
+
+/* 부활: ‘죽음’이 갈라지고 예수님이 일어난다 */
+.rise { display: flex; align-items: center; justify-content: center; width: 100%; }
+.rise > * { transition: transform 1.2s cubic-bezier(.3,1.5,.4,1) .6s, opacity .8s .6s; }
+.shell { position: relative; margin: 0; }
+.shell img { width: 100%; }
+.shell .hand { position: absolute; left: 50%; top: 52%; translate: -50% -50%; font-weight: 400; line-height: 1; color: var(--ink); white-space: nowrap; font-size: clamp(2.2rem, 10vw, 2.9rem); }
+html[lang="es"] .shell .hand { font-size: clamp(.85rem, 3.8vw, 1.1rem); }
+.shell.left { width: 24%; transform: translateX(65%); }
+.shell.right { width: 25%; transform: translateX(-65%); }
+.rise .jesus { width: 42%; opacity: 0; transform: translateY(50px) scale(.4); }
+.rise.in .shell.left { transform: rotate(-18deg); }
+.rise.in .shell.right { transform: rotate(18deg); }
+.rise.in .jesus { opacity: 1; transform: none; }
+
+/* 손으로 그린 듯한 말풍선 */
+.bubble { position: relative; padding: 1.1em 1.5em; }
+.bubble::before { content: ""; position: absolute; inset: 0; border: 4px solid var(--ink); border-radius: 46% 54% 50% 50% / 58% 56% 44% 42%; filter: url(#rough); pointer-events: none; }
+.bubble.pill::before { border-radius: 64px / 56px; }
+.bubble .t { position: relative; }
+.bubble.tail-l::after { content: ""; position: absolute; left: -11px; top: 44%; width: 22px; height: 22px; background: var(--bg); border: solid var(--ink); border-width: 0 0 4px 4px; rotate: 45deg; }
+.bubble.tail-t::after { content: ""; position: absolute; left: 50%; top: -11px; width: 22px; height: 22px; margin-left: -11px; background: var(--bg); border: solid var(--ink); border-width: 4px 0 0 4px; rotate: 45deg; }
+
+.way { width: 100%; display: grid; justify-items: center; gap: 0; }
+.way img { width: 100%; }
+.way .bubble { width: 100%; margin-top: -2px; }
+.way .bubble::before { border-top-color: transparent; border-radius: 0 0 64px 64px / 0 0 56px 56px; }
+
+.pray { display: flex; align-items: center; gap: 22px; width: 100%; }
+.pray img { width: 33%; flex: none; }
+.pray .bubble { flex: 1; padding: 1em 1.2em; }
+
+/* 문 두드리기 */
+.scene { position: relative; width: 100%; }
+.scene img { width: 100%; }
+.scene .toc { position: absolute; right: 71%; top: 36%; white-space: nowrap; text-align: right; rotate: -9deg; color: var(--ink); font-size: clamp(1.5rem, 6.4vw, 1.9rem); line-height: 1.05; }
+html[lang="es"] .scene .toc { font-size: clamp(1.15rem, 4.8vw, 1.4rem); top: 34%; }
+.knock.in { animation: c-knock 2.4s ease-in-out 1s 3; }
+@keyframes c-knock { 6%, 14% { transform: translateX(5px); } 10%, 18% { transform: translateX(-3px); } 22% { transform: none; } }
+
+/* 마무리 */
+.finale .t { color: #8a3d34; }
+.finale .t.xl { font-size: clamp(2.6rem, 11.5vw, 3.3rem); }
+.again { color: #5a3a34; border: 1px solid #5a3a3466; border-radius: 99px; padding: 14px 26px; text-decoration: none; font-size: 1rem; }
+.credit { padding: calc(20svh + 10px) 24px calc(40px + env(safe-area-inset-bottom)); text-align: center; font-size: .78rem; line-height: 1.8; color: #fdf6e9aa; background: linear-gradient(color-mix(in srgb, #fbe3dc 50%, #0b1020) 0, color-mix(in srgb, #fbe3dc 18%, #0b1020) 8svh, #0b1020 24svh); display: grid; gap: 10px; font-family: var(--serif); margin-top: -1px; }
+.comic section + section { margin-top: -1px; }
+.credit p { margin: 0; }
+
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .8s; }
+.heart { position: absolute; bottom: 0; color: #e2756b; pointer-events: none; animation: c-rise linear infinite; opacity: 0; }
+@keyframes c-rise { 10% { opacity: .7; } to { transform: translateY(-90svh) rotate(20deg); opacity: 0; } }
+
+/* 편지 머리말(언어 선택) 아래 안내 */
+.letter .intro { text-align: center; }
+.letter .scroll-hint { text-align: center; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .comic *, .comic *::before { animation: none !important; transition: none !important; }
+  #snow, .heart { display: none; }
+}
+
+/* 장면이 바뀔 때 배경색이 서서히 섞이도록: 위·아래 가장자리는 이웃 장면과 반반 섞은 색에서 시작해요 */
+.comic section:nth-of-type(1) { --m: #141c33; --pm: #141c33; --nm: #fbf5ea; }
+.comic section:nth-of-type(2) { --m: #fbf5ea; --pm: #141c33; --nm: #fbf5ea; }
+.comic section:nth-of-type(3) { --m: #fbf5ea; --pm: #fbf5ea; --nm: #141c33; }
+.comic section:nth-of-type(4) { --m: #141c33; --pm: #fbf5ea; --nm: #141c33; }
+.comic section:nth-of-type(5) { --m: #141c33; --pm: #141c33; --nm: #141c33; }
+.comic section:nth-of-type(8) { --m: #fdeecb; --pm: #fdeecb; --nm: #fbf5ea; }
+.comic section:nth-of-type(9) { --m: #fbf5ea; --pm: #fdeecb; --nm: #fbf5ea; }
+.comic section:nth-of-type(10) { --m: #fbf5ea; --pm: #fbf5ea; --nm: #fbf5ea; }
+.comic section:nth-of-type(11) { --m: #fbf5ea; --pm: #fbf5ea; --nm: #fbe3dc; }
+.comic section:nth-of-type(12) { --m: #fbe3dc; --pm: #fbf5ea; --nm: #141c33; }
+.comic section:nth-of-type(13) { --m: #141c33; --pm: #fbe3dc; --nm: #fbe3dc; }
+.comic section:nth-of-type(14) { --m: #fbe3dc; --pm: #141c33; --nm: #0b1020; }
+.comic section:nth-of-type(1),.comic section:nth-of-type(2),.comic section:nth-of-type(3),.comic section:nth-of-type(4),.comic section:nth-of-type(5),.comic section:nth-of-type(8),.comic section:nth-of-type(9),.comic section:nth-of-type(10),.comic section:nth-of-type(11),.comic section:nth-of-type(12),.comic section:nth-of-type(13),.comic section:nth-of-type(14) {
+  --mix: 24svh;
+  background: linear-gradient(
+    color-mix(in srgb, var(--pm) 50%, var(--m)) 0,
+    color-mix(in srgb, var(--pm) 18%, var(--m)) calc(var(--mix) * .35),
+    var(--m) var(--mix),
+    var(--m) calc(100% - var(--mix)),
+    color-mix(in srgb, var(--nm) 18%, var(--m)) calc(100% - var(--mix) * .35),
+    color-mix(in srgb, var(--nm) 50%, var(--m)) 100%);
+}
+
+/* ---------- 입구: 문을 누르거나 스크롤하면 빛 속으로 빨려 들어가요 ---------- */
+.portal { position: relative; height: 300vh; height: 300svh; background: #141c33; --o: 0; --z: 1; --f: 0; --c: 1; }
+.portal .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; background: radial-gradient(120% 80% at 50% 40%, #1d2a4d 0%, #141c33 60%, #0b1020 100%); }
+.portal .stars { position: absolute; inset: -12%; transform: scale(calc(1 + (var(--z) - 1) * .02)); opacity: calc(1 - var(--f));
+  background-image:
+    radial-gradient(3px 3px at 12% 18%, #fff0cdee 0 45%, transparent 75%), radial-gradient(2px 2px at 82% 12%, #fff0cdcc 0 45%, transparent 75%),
+    radial-gradient(2.5px 2.5px at 30% 62%, #fff0cdaa 0 45%, transparent 75%), radial-gradient(3px 3px at 70% 70%, #fff0cdcc 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 48% 8%, #fff0cdaa 0 45%, transparent 75%), radial-gradient(2.5px 2.5px at 90% 48%, #fff0cdcc 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 8% 80%, #fff0cdaa 0 45%, transparent 75%), radial-gradient(3px 3px at 58% 90%, #fff0cdcc 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 20% 40%, #fff0cd99 0 45%, transparent 75%), radial-gradient(2.5px 2.5px at 76% 32%, #fff0cd99 0 45%, transparent 75%),
+    radial-gradient(2px 2px at 40% 28%, #fff0cd88 0 45%, transparent 75%), radial-gradient(2px 2px at 64% 52%, #fff0cd88 0 45%, transparent 75%); }
+.portal .zoom { position: relative; transform: scale(var(--z)); transform-origin: 50% 58%; will-change: transform; }
+.door-btn { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; display: block; -webkit-tap-highlight-color: transparent; perspective: 900px; }
+.door-btn:focus-visible { outline: 2px solid #f3cf7a; outline-offset: 10px; border-radius: 12px; }
+.door-btn .frame { position: relative; display: block; width: min(58vw, 250px); aspect-ratio: 2 / 3; border: 5px solid #f3cf7a; border-radius: 999px 999px 8px 8px; box-shadow: 0 0 calc(40px + var(--o) * 80px) #f3cf7a66, inset 0 0 24px #f3cf7a44; animation: c-pulse 3s ease-in-out infinite; }
+.door-btn .light { position: absolute; inset: 0; border-radius: 999px 999px 4px 4px; background: radial-gradient(circle at 50% 62%, #fffdf0 0, #ffeaa8 38%, #f3cf7a 72%, #d9a64a 100%); }
+.door-btn .leaf { position: absolute; inset: 0; border-radius: 999px 999px 4px 4px; transform-origin: 0 50%; transform: rotateY(calc(var(--o) * -104deg)); background: linear-gradient(100deg, #8f2431, #b2303c 55%, #8a1f2c); box-shadow: inset 0 0 0 4px #00000022, 6px 0 18px #0006; backface-visibility: visible; overflow: hidden; }
+.door-btn .panel { position: absolute; left: 16%; right: 16%; border: 3px solid #00000030; border-radius: 6px; box-shadow: inset 0 0 0 2px #ffffff14; }
+.door-btn .panel:nth-child(1) { top: 28%; height: 26%; border-radius: 999px 999px 6px 6px; }
+.door-btn .panel:nth-child(2) { top: 60%; height: 28%; }
+.door-btn .knob { position: absolute; right: 11%; top: 55%; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #d9b25f 60%, #8a6a22); box-shadow: 0 0 10px #f3cf7a; }
+.door-btn:hover .frame { box-shadow: 0 0 80px #f3cf7a99, inset 0 0 24px #f3cf7a55; }
+@keyframes c-pulse { 50% { filter: brightness(1.18); } }
+
+.portal-lang { position: absolute; top: max(18px, env(safe-area-inset-top)); left: 50%; translate: -50% 0; width: min(78vw, 280px); z-index: 3; border-color: #f3cf7a99; opacity: calc(1 - var(--o) * 3); }
+.portal-lang button { color: #fdf6e9; min-height: 40px; font-size: .95rem; }
+.portal-lang button + button { border-left-color: #f3cf7a99; }
+.portal-lang button[aria-pressed="true"] { background: #f3cf7a; color: #141c33; }
+
+.door-cap { position: absolute; left: 0; right: 0; bottom: max(7svh, env(safe-area-inset-bottom)); margin: 0; text-align: center; color: #f3cf7a; font-size: clamp(1.5rem, 6.4vw, 1.9rem); line-height: 1.3; opacity: calc(1 - var(--o) * 4); pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+html[lang="es"] .door-cap { font-size: clamp(1.3rem, 5.6vw, 1.6rem); }
+.door-cap small { font-size: .62em; color: #fdf6e9aa; }
+.door-cap i { width: 12px; height: 12px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; animation: c-float 1.6s ease-in-out infinite; }
+.portal .veil { position: absolute; inset: 0; background: #141c33; opacity: var(--f); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .portal { height: 100svh; }
+  .door-btn .frame, .door-cap i { animation: none; }
+}

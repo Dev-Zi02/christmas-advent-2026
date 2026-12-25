@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d2a22">
-<title>D-DAY · 성탄 묵상</title>
+<meta name="theme-color" content="#141c33">
+<title>당신을 위한 좋은 소식 · Hay una buena noticia para ti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Handlee&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="comic/comic.css">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -16,82 +17,127 @@
     <linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f6e3a6"/><stop offset=".55" stop-color="#d9b25f"/><stop offset="1" stop-color="#a98530"/>
     </linearGradient>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
   </defs>
   <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></symbol>
   <symbol id="fir" viewBox="0 0 24 28"><path d="M12 2L6.5 10H9.5L4.5 17H8.5L2.5 24H21.5L15.5 17H19.5L14.5 10H17.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 24V27" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
 </svg>
 
 <main>
-  <section class="stage">
-    <div class="sticky">
-      <div class="env-back" aria-hidden="true"></div>
-
-      <div class="env-flap" aria-hidden="true">
-        <svg class="face-out" viewBox="0 0 440 175" preserveAspectRatio="none">
-          <polygon points="0,0 440,0 220,175" fill="#b2303c" stroke="#d9b25f" stroke-opacity=".6" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        </svg>
-        <svg class="face-in" viewBox="0 0 440 175" preserveAspectRatio="none">
-          <polygon points="0,0 440,0 220,175" fill="#7d1d2a" stroke="#d9b25f" stroke-opacity=".4" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        </svg>
-      </div>
-
-      <article class="card">
-        <div class="card-in">
-          <svg class="fir" aria-hidden="true"><use href="#fir"/></svg>
-          <p class="day">D-DAY</p>
-          <p class="until"><span data-l="ko">12월 25일</span><span data-l="es">25 de diciembre</span></p>
-          <h1><span data-l="ko">곧 공개돼요</span><span data-l="es">Próximamente</span></h1>
-          <p class="verse"><span data-l="ko">조금만 기다려 주세요. 준비가 끝나면 이곳에서 만나요.</span><span data-l="es">Espera un poquito. Nos vemos aquí muy pronto.</span></p>
-          <p class="ref"><span data-l="ko">Coming soon</span><span data-l="es">Coming soon</span></p>
-        </div>
-      </article>
-
-      <div class="env-front">
-        <svg aria-hidden="true" viewBox="0 0 440 300" preserveAspectRatio="none">
-          <polygon points="0,0 222,172 0,300" fill="#9a2431"/>
-          <polygon points="440,0 218,172 440,300" fill="#a12733"/>
-          <polygon points="0,300 220,160 440,300" fill="#bf3945"/>
-          <g fill="none" stroke="#d9b25f" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke">
-            <polyline points="0,0 222,172 0,300" vector-effect="non-scaling-stroke"/>
-            <polyline points="440,0 218,172 440,300" vector-effect="non-scaling-stroke"/>
-            <polyline points="0,300 220,160 440,300" vector-effect="non-scaling-stroke"/>
-          </g>
-        </svg>
-      </div>
-
-      <button type="button" class="seal" aria-label="카드 열기"><span class="face front"><b>D-DAY</b><span class="date"><span data-l="ko">12월 25일</span><span data-l="es">25 dic</span></span></span><span class="face back"></span></button>
-
-      <div class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l7 7 7-7"/></svg></div>
-    </div>
-  </section>
-
-  <div class="letter" data-l="ko" lang="ko">
-    <div class="lang" role="group" aria-label="언어 선택 · Idioma">
-      <span class="lang-label" aria-hidden="true">읽을 언어 · Idioma</span>
-      <div class="lang-btns">
+  <section class="portal" id="portal">
+    <div class="pin">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="lang-btns portal-lang" role="group" aria-label="언어 선택 · Idioma">
         <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" data-set-lang="es" aria-pressed="false">Español</button>
       </div>
-    </div>
-    <h2>곧 공개돼요</h2>
-    <p>이 날의 이야기는 아직 준비 중이에요.</p>
-    <p>날짜가 되면 이곳에서 만나요. 조금만 기다려 주세요!</p>
-  </div>
-  <div class="letter" data-l="es" lang="es">
-    <div class="lang" role="group" aria-label="언어 선택 · Idioma">
-      <span class="lang-label" aria-hidden="true">읽을 언어 · Idioma</span>
-      <div class="lang-btns">
-        <button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
-        <button type="button" data-set-lang="es" aria-pressed="true">Español</button>
+      <div class="zoom">
+        <button type="button" class="door-btn" aria-label="문 열기 · Abrir la puerta">
+          <span class="frame">
+            <span class="light"></span>
+            <span class="leaf"><i class="panel"></i><i class="panel"></i><i class="knob"></i></span>
+          </span>
+        </button>
       </div>
+      <p class="door-cap hand"><span data-l="ko">문을 눌러 보세요<br><small>또는 아래로 스크롤</small></span><span data-l="es">Toca la puerta<br><small>o desliza hacia abajo</small></span><i></i></p>
+      <div class="veil" aria-hidden="true"></div>
     </div>
-    <h2>Próximamente</h2>
-    <p>La historia de este día todavía se está preparando.</p>
-    <p>Nos vemos aquí cuando llegue la fecha. ¡Espera un poquito!</p>
+  </section>
+
+  <div class="comic" id="comic">
+<canvas id="snow" aria-hidden="true"></canvas>
+  <section class="night cover">
+    <h2 class="t lg r"><span data-l="ko">당신을 위한<br>좋은 소식이 있어요.</span><span data-l="es">Hay una buena<br>noticia para ti.</span></h2>
+    <p class="cue r"><span data-l="ko">아래로 천천히 내려보세요</span><span data-l="es">Desliza despacio hacia abajo</span><i></i></p>
+  </section>
+  <section class="cream">
+    <img class="r pop w70 float" src="comic/img/love-art.webp" alt="">
+    <p class="t r"><span data-l="ko">당신을 아주 오래, 변함없이<br>사랑하는 분이 있다는 거예요.</span><span data-l="es">Hay alguien que te ama a ti<br>desde hace mucho tiempo<br>y sin cambiar nunca.</span></p>
+  </section>
+  <section class="cream">
+    <img class="r pop w45" src="comic/img/gift-art.webp" alt="">
+    <p class="t r"><span data-l="ko">하나님은 당신을 정말 사랑하셔서<br>예수님을 보내셨어요.</span><span data-l="es">Dios te ama tanto<br>que envió a Jesús.</span></p>
+    <p class="t r"><span data-l="ko">하나님은 당신이 생명이 넘치고<br>풍성한 삶을 살길 원하셨어요.</span><span data-l="es">Dios quiso que vivas una vida<br>llena y abundante.</span></p>
+    <p class="t r sm late"><span data-l="ko">하지만 왜 우리 마음은<br>허전하고 불안할까요?</span><span data-l="es">Pero entonces, ¿por qué nuestro<br>corazón se siente vacío e inquieto?</span></p>
+  </section>
+  <section class="night">
+    <p class="t r lg pop"><span data-l="ko">죄 때문이에요.</span><span data-l="es">Es por el pecado.</span></p>
+    <img class="r drop w40 ink" src="comic/img/sin-art.webp" alt="">
+    <p class="t r"><span data-l="ko">원래 우리는 하나님과 사귀며 살도록 창조되었지만, 자기 마음대로 살려고 했기 때문에 하나님과 사귐을 잃게 되었어요.</span><span data-l="es">Fuimos creados para vivir en comunión con Dios; pero, como quisimos vivir a nuestra manera, perdimos esa comunión.</span></p>
+    <p class="t r late"><span data-l="ko">성경은 이것을 ‘죄’라고 불러요.</span><span data-l="es">La Biblia llama a esto «pecado».</span></p>
+    <p class="t r late"><span data-l="ko">나쁜 행동만이 아니라,<br>하나님에게서 등을 돌린 모습이에요.</span><span data-l="es">No son solo las malas acciones:<br>es darle la espalda a Dios.</span></p>
+  </section>
+  <section class="night">
+    <img class="r w40 ink" src="comic/img/sad-art.webp" alt="">
+    <p class="t r"><span data-l="ko">그래서 하나님의 사랑과 계획을 알 수 없고, 또 체험할 수 없어요.</span><span data-l="es">Por eso no podemos conocer ni experimentar el amor y el plan de Dios.</span></p>
+    <p class="t r"><span data-l="ko">죄의 결과는 <b>사망</b>이에요. 그건 바로 하나님으로부터 떠나 하나님과 교제할 수 없는 상태를 말해요.</span><span data-l="es">El resultado del pecado es la <b>muerte</b>: estar lejos de Dios, sin poder tener comunión con él.</span></p>
+  </section>
+  <section class="night deep">
+    <p class="t r"><span data-l="ko">하나님은 거룩하셔서 죄에 빠진 사람과 함께 할 수 없어요.</span><span data-l="es">Dios es santo y no puede estar con quien ha caído en el pecado.</span></p>
+    <div class="gap r still">
+      <img class="god ink" src="comic/img/holy-god.webp" alt="">
+      <b></b>
+      <img class="girl ink" src="comic/img/holy-girl.webp" alt="">
+    </div>
+    <p class="t r"><span data-l="ko">그래서 둘 사이에 큰 간격이 생겼답니다.</span><span data-l="es">Así se abrió un gran abismo entre los dos.</span></p>
+    <p class="t r sm late"><span data-l="ko">이 간격을 이어주는<br>유일한 길이 하나 있어요.</span><span data-l="es">Pero hay un único camino<br>que une ese abismo.</span></p>
+  </section>
+  <section class="dawn">
+    <p class="t r lg"><span data-l="ko">그건 바로 예수 그리스도입니다.</span><span data-l="es">Ese camino es Jesucristo.</span></p>
+    <div class="glow r pop"><img src="comic/img/cross.webp" alt=""></div>
+    <p class="t r"><span data-l="ko">당신은 예수 그리스도를 통해 하나님의 사랑과 계획을 알고, 체험하게 되어요.</span><span data-l="es">Por medio de Jesucristo conocerás y experimentarás el amor y el plan de Dios.</span></p>
+  </section>
+  <section class="gold">
+    <p class="t r"><span data-l="ko">예수님은 우리 죄를 해결하기 위해 우리 대신 죽으시고 죽음에서 다시 살아나셨어요!</span><span data-l="es">Para resolver nuestro pecado, Jesús murió en nuestro lugar, ¡y resucitó de entre los muertos!</span></p>
+    <div class="rise r still">
+      <figure class="shell left"><img src="comic/img/rise-left.webp" alt=""><b class="hand" aria-hidden="true"><span data-l="ko">죽</span><span data-l="es">MUER</span></b></figure>
+      <img class="jesus" src="comic/img/rise-jesus.webp" alt="">
+      <figure class="shell right"><img src="comic/img/rise-right.webp" alt=""><b class="hand" aria-hidden="true"><span data-l="ko">음</span><span data-l="es">TE</span></b></figure>
+    </div>
+    <p class="t r late"><span data-l="ko">죽음을 이길 만한 능력이 있다는 걸 우리에게 보이신 거예요.</span><span data-l="es">Así nos mostró que tiene poder para vencer a la muerte.</span></p>
+  </section>
+  <section class="cream">
+    <p class="t r"><span data-l="ko">예수 그리스도만이 하나님께 이르는 유일한 길이에요.</span><span data-l="es">Solo Jesucristo es el único camino para llegar a Dios.</span></p>
+    <div class="way r pop">
+      <img src="comic/img/way-people.webp" alt="">
+      <div class="bubble pill"><p class="t quote"><span data-l="ko">내가 바로 길이요, 진리요, 생명이다. 나를 통하지 않고는 아버지께로 올 사람이 없다.</span><span data-l="es">Yo soy el camino, la verdad y la vida. Nadie viene al Padre sino por mí.</span></p></div>
+    </div>
+  </section>
+  <section class="cream">
+    <p class="t r"><span data-l="ko">당신은 예수 그리스도를 마음에 모실 수 있어요.<br>당신이 원하기만 하면요.</span><span data-l="es">Puedes recibir a Jesucristo en tu corazón, si tú quieres.</span></p>
+    <div class="pray r pop">
+      <img src="comic/img/pray-girl.webp" alt="">
+      <div class="bubble tail-l"><p class="t"><span data-l="ko">예수님,<br>나의 주인이<br>되어 주세요.</span><span data-l="es">Jesús, sé el<br>Señor de<br>mi vida.</span></p></div>
+    </div>
+    <p class="t r"><span data-l="ko">하고 이야기 해보세요.</span><span data-l="es">Díselo así, con tus palabras.</span></p>
+  </section>
+  <section class="cream">
+    <p class="t r lg"><span data-l="ko">예수 그리스도께서 말씀하세요.</span><span data-l="es">Jesucristo dice:</span></p>
+    <p class="t r quote"><span data-l="ko">보아라! 내가 문 앞에 서서 이렇게 두드리고 있다. 만일 누구든지 내 음성을 듣고 문을 열면, 내가 그에게로 들어가 그와 함께 먹고, 그도 나와 함께 먹을 것이다.</span><span data-l="es">«Yo estoy a la puerta y llamo; si alguno oye mi voz y abre la puerta, entraré a él, y cenaré con él, y él conmigo.»</span></p>
+    <div class="scene r knock"><img src="comic/img/knock-scene.webp" alt=""><b class="toc hand" aria-hidden="true"><span data-l="ko">똑똑</span><span data-l="es">¡Toc, toc!</span></b></div>
+  </section>
+  <section class="rose" data-hearts>
+    <p class="t r"><span data-l="ko">하나님의 사랑과 계획 안에<br>함께 하실래요?</span><span data-l="es">¿Quieres vivir dentro del<br>amor y el plan de Dios?</span></p>
+    <p class="t r pop"><span data-l="ko">하나님과 함께하는 풍성한 삶으로<br>당신을 초대해요.</span><span data-l="es">Te invitamos a una vida plena<br>junto a Dios.</span></p>
+  </section>
+  <section class="night ending">
+    <p class="t r"><span data-l="ko">하나님은 모든 것을 그분의 때에 아름답게 만드셨어요.</span><span data-l="es">Dios hizo todo hermoso en su tiempo.</span></p>
+    <p class="t r"><span data-l="ko">당신의 참 아름다움을<br>하나님 안에서 발견하게 되길요 ♡</span><span data-l="es">Ojalá descubras tu verdadera belleza en Dios ♡</span></p>
+  </section>
+  <section class="rose finale" data-hearts>
+    <img class="r pop w100 beat" src="comic/img/hug.webp" alt="">
+    <p class="t r xl"><span data-l="ko">메리 크리스마스!</span><span data-l="es">¡Feliz Navidad!</span></p>
+    <a class="again r" href="#comic"><span data-l="ko">처음부터 다시 보기</span><span data-l="es">Volver a ver desde el principio</span></a>
+  </section>
   </div>
-  <div class="page-end"></div>
+  <footer class="credit">
+    <p><span data-l="ko">CCC 사영리를 기초로 만든 ‘쉬운 사영리’</span><span data-l="es">«Las Cuatro Leyes Espirituales fáciles», basadas en las Cuatro Leyes Espirituales de CCC</span></p>
+    <p><span data-l="ko">그린이 리밍 · 인스타 _rimming_ · yljung900@gmail.com<br>함께 수고한 이 대길교회 청년부</span><span data-l="es">Dibujos de rimming · Instagram _rimming_ · yljung900@gmail.com<br>Con el grupo de jóvenes de la Iglesia Daegil</span></p>
+    <p><span data-l="ko">ⓒ 2017. rimming. All rights reserved.<br>무단수정금지 / 무단배포대환영</span><span data-l="es">© 2017 rimming. Todos los derechos reservados.<br>Prohibido modificar · ¡Compártelo con todos!</span></p>
+  </footer>
 </main>
 
 <script src="script.js"></script>
+<script src="comic/comic.js"></script>
 </body>
 </html>
