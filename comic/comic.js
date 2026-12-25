@@ -101,12 +101,15 @@
   // 스크롤(휠·터치·키보드)을 한 번 감지하면 다음 세트가 정중앙에 오도록 슉 내려가요
   const sets = [...comic.querySelectorAll(".set")];
   const last = sets[sets.length - 1];
-  // 마지막 칸은 조금 더 아래까지 내려가서 멈춰요 (그림이 노란 구간에 완전히 오도록)
+  // 마지막 칸은 그림과 버튼이 화면 정중앙에 오도록 더 아래까지 내려가서 멈춰요
   const lastExtra = () => {
+    const img = last.querySelector("img"), btn = last.querySelector(".again");
     const r = last.getBoundingClientRect();
     const base = r.top + scrollY + r.height / 2 - innerHeight / 2;
+    if (!img || !btn) return 0;
+    const mid = r.top + scrollY + (img.offsetTop + btn.offsetTop + btn.offsetHeight) / 2;
     const max = document.documentElement.scrollHeight - innerHeight;
-    return Math.max(0, Math.min(innerHeight * 0.22, max - base));
+    return Math.max(0, Math.min(mid - innerHeight / 2, max) - base);
   };
   const active = () => {
     const r = comic.getBoundingClientRect();

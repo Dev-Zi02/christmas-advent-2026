@@ -317,4 +317,4 @@ html[lang="es"] .door-cap { font-size: clamp(1.3rem, 5.6vw, 1.6rem); }
 
 /* 푸터는 그대로 두되, 그림이 나오는 마지막 화면에서는 보이지 않도록 위쪽을 넉넉히 비워요 */
 .credit { padding-top: 32svh; }
-.js .comic .finale .set { min-height: 100svh; justify-content: flex-start; padding: 42svh 0 6svh; gap: 3svh; }
+.js .comic .finale .set { min-height: 100svh; justify-content: flex-start; padding: 46svh 0 6svh; gap: 3svh; }
