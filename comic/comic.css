@@ -171,9 +171,9 @@ html[lang="es"] .scene .toc { font-size: clamp(1.15rem, 4.8vw, 1.4rem); top: 34%
 }
 
 /* ---------- 입구: 문을 누르거나 스크롤하면 빛 속으로 빨려 들어가요 ---------- */
-.portal { position: relative; height: 300vh; height: 300svh; background: #141c33; --o: 0; --z: 1; --f: 0; --c: 1; }
+.portal { position: relative; height: 300vh; height: 300svh; background: #141c33; }
 .portal .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; background: radial-gradient(120% 80% at 50% 40%, #1d2a4d 0%, #141c33 60%, #0b1020 100%); }
-.portal .stars { position: absolute; inset: -12%; transform: scale(calc(1 + (var(--z) - 1) * .02)); opacity: calc(1 - var(--f));
+.portal .stars { position: absolute; inset: 0; will-change: opacity;
   background-image:
     radial-gradient(3px 3px at 12% 18%, #fff0cdee 0 45%, transparent 75%), radial-gradient(2px 2px at 82% 12%, #fff0cdcc 0 45%, transparent 75%),
     radial-gradient(2.5px 2.5px at 30% 62%, #fff0cdaa 0 45%, transparent 75%), radial-gradient(3px 3px at 70% 70%, #fff0cdcc 0 45%, transparent 75%),
@@ -181,31 +181,31 @@ html[lang="es"] .scene .toc { font-size: clamp(1.15rem, 4.8vw, 1.4rem); top: 34%
     radial-gradient(2px 2px at 8% 80%, #fff0cdaa 0 45%, transparent 75%), radial-gradient(3px 3px at 58% 90%, #fff0cdcc 0 45%, transparent 75%),
     radial-gradient(2px 2px at 20% 40%, #fff0cd99 0 45%, transparent 75%), radial-gradient(2.5px 2.5px at 76% 32%, #fff0cd99 0 45%, transparent 75%),
     radial-gradient(2px 2px at 40% 28%, #fff0cd88 0 45%, transparent 75%), radial-gradient(2px 2px at 64% 52%, #fff0cd88 0 45%, transparent 75%); }
-.portal .zoom { position: relative; transform: scale(var(--z)); transform-origin: 50% 58%; will-change: transform; }
+.portal .zoom { position: relative; transform-origin: 50% 58%; will-change: transform; backface-visibility: hidden; }
+.halo { position: absolute; left: 50%; top: 55%; width: 220%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #f3cf7a77, #f3cf7a22 55%, transparent); pointer-events: none; animation: c-halo 3s ease-in-out infinite; will-change: opacity; }
+@keyframes c-halo { 50% { opacity: .55; } }
 .door-btn { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; display: block; -webkit-tap-highlight-color: transparent; perspective: 900px; }
 .door-btn:focus-visible { outline: 2px solid #f3cf7a; outline-offset: 10px; border-radius: 12px; }
-.door-btn .frame { position: relative; display: block; width: min(58vw, 250px); aspect-ratio: 2 / 3; border: 5px solid #f3cf7a; border-radius: 999px 999px 8px 8px; box-shadow: 0 0 calc(40px + var(--o) * 80px) #f3cf7a66, inset 0 0 24px #f3cf7a44; animation: c-pulse 3s ease-in-out infinite; }
+.door-btn .frame { position: relative; display: block; width: min(58vw, 250px); aspect-ratio: 2 / 3; border: 5px solid #f3cf7a; border-radius: 999px 999px 8px 8px; box-shadow: inset 0 0 24px #f3cf7a44; }
 .door-btn .light { position: absolute; inset: 0; border-radius: 999px 999px 4px 4px; background: radial-gradient(circle at 50% 62%, #fffdf0 0, #ffeaa8 38%, #f3cf7a 72%, #d9a64a 100%); }
-.door-btn .leaf { position: absolute; inset: 0; border-radius: 999px 999px 4px 4px; transform-origin: 0 50%; transform: rotateY(calc(var(--o) * -104deg)); background: linear-gradient(100deg, #8f2431, #b2303c 55%, #8a1f2c); box-shadow: inset 0 0 0 4px #00000022, 6px 0 18px #0006; backface-visibility: visible; overflow: hidden; }
+.door-btn .leaf { position: absolute; inset: 0; border-radius: 999px 999px 4px 4px; transform-origin: 0 50%; will-change: transform; background: linear-gradient(100deg, #8f2431, #b2303c 55%, #8a1f2c); box-shadow: inset 0 0 0 4px #00000022, 6px 0 18px #0006; backface-visibility: visible; overflow: hidden; }
 .door-btn .panel { position: absolute; left: 16%; right: 16%; border: 3px solid #00000030; border-radius: 6px; box-shadow: inset 0 0 0 2px #ffffff14; }
 .door-btn .panel:nth-child(1) { top: 28%; height: 26%; border-radius: 999px 999px 6px 6px; }
 .door-btn .panel:nth-child(2) { top: 60%; height: 28%; }
 .door-btn .knob { position: absolute; right: 11%; top: 55%; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #d9b25f 60%, #8a6a22); box-shadow: 0 0 10px #f3cf7a; }
-.door-btn:hover .frame { box-shadow: 0 0 80px #f3cf7a99, inset 0 0 24px #f3cf7a55; }
-@keyframes c-pulse { 50% { filter: brightness(1.18); } }
 
-.portal-lang { position: absolute; top: max(18px, env(safe-area-inset-top)); left: 50%; translate: -50% 0; width: min(78vw, 280px); z-index: 3; border-color: #f3cf7a99; opacity: calc(1 - var(--o) * 3); }
+.portal-lang { position: absolute; top: max(18px, env(safe-area-inset-top)); left: 50%; translate: -50% 0; width: min(78vw, 280px); z-index: 3; border-color: #f3cf7a99; }
 .portal-lang button { color: #fdf6e9; min-height: 40px; font-size: .95rem; }
 .portal-lang button + button { border-left-color: #f3cf7a99; }
 .portal-lang button[aria-pressed="true"] { background: #f3cf7a; color: #141c33; }
 
-.door-cap { position: absolute; left: 0; right: 0; bottom: max(7svh, env(safe-area-inset-bottom)); margin: 0; text-align: center; color: #f3cf7a; font-size: clamp(1.5rem, 6.4vw, 1.9rem); line-height: 1.3; opacity: calc(1 - var(--o) * 4); pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.door-cap { position: absolute; left: 0; right: 0; bottom: max(7svh, env(safe-area-inset-bottom)); margin: 0; text-align: center; color: #f3cf7a; font-size: clamp(1.5rem, 6.4vw, 1.9rem); line-height: 1.3; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 html[lang="es"] .door-cap { font-size: clamp(1.3rem, 5.6vw, 1.6rem); }
 .door-cap small { font-size: .62em; color: #fdf6e9aa; }
 .door-cap i { width: 12px; height: 12px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; animation: c-float 1.6s ease-in-out infinite; }
-.portal .veil { position: absolute; inset: 0; background: #141c33; opacity: var(--f); pointer-events: none; }
+.portal .veil { position: absolute; left: 50%; top: 50%; width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax; background: radial-gradient(closest-side, #141c33 0, #141c33 62%, #141c3300 100%); transform: scale(0); pointer-events: none; will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
   .portal { height: 100svh; }
-  .door-btn .frame, .door-cap i { animation: none; }
+  .halo, .door-cap i { animation: none; }
 }

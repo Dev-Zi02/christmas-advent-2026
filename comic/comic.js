@@ -7,21 +7,43 @@
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const ease = (t) => t * t * (3 - 2 * t);
 
-  function render() {
-    const range = portal.offsetHeight - innerHeight;
+  const zoom = portal.querySelector(".zoom");
+  const leaf = portal.querySelector(".leaf");
+  const frame = portal.querySelector(".frame");
+  const veil = portal.querySelector(".veil");
+  const stars = portal.querySelector(".stars");
+  const fade = [portal.querySelector(".portal-lang"), portal.querySelector(".door-cap")];
+  let zMax = 12;
+  let ticking = false;
+
+  // 문이 화면 대각선을 덮을 만큼만 키워요 (너무 크게 키우면 버벅이고 흐려져요)
+  function measure() {
+    zMax = Math.max(4, (Math.hypot(innerWidth, innerHeight) / frame.offsetWidth) * 1.6);
+  }
+
+  function draw() {
+    ticking = false;
+    const range = portal.offsetHeight - pin.offsetHeight;
     const p = range > 0 ? clamp(-portal.getBoundingClientRect().top / range) : 0;
     const o = ease(clamp(p / 0.3));
-    const zt = clamp((p - 0.2) / 0.62);
-    const z = Math.exp(Math.log(45) * Math.pow(zt, 1.7));
-    const f = clamp((p - 0.78) / 0.22);
-    pin.style.setProperty("--o", o.toFixed(4));
-    pin.style.setProperty("--z", z.toFixed(3));
-    pin.style.setProperty("--f", f.toFixed(4));
+    const zt = clamp((p - 0.1) / 0.45);
+    const z = Math.exp(Math.log(zMax) * zt * zt);
+    const f = ease(clamp((p - 0.6) / 0.38));
+    zoom.style.transform = `scale(${z.toFixed(3)}) translateZ(0)`;
+    leaf.style.transform = `rotateY(${(-104 * o).toFixed(2)}deg)`;
+    veil.style.transform = `scale(${f.toFixed(3)})`;
+    
+    const a = Math.max(0, 1 - o * 3).toFixed(3);
+    fade.forEach((el) => { el.style.opacity = a; });
   }
+  const render = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(draw); }
+  };
   if (!reduced) {
     addEventListener("scroll", render, { passive: true });
-    addEventListener("resize", render);
-    render();
+    addEventListener("resize", () => { measure(); render(); });
+    measure();
+    draw();
   }
 
   const go = () => {
