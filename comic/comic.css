@@ -157,8 +157,8 @@ html[lang="es"] .scene .toc { font-size: clamp(1.15rem, 4.8vw, 1.4rem); top: 34%
 .comic section:nth-of-type(10) { --m: #fbf5ea; --pm: #fbf5ea; --nm: #fbf5ea; }
 .comic section:nth-of-type(11) { --m: #fbf5ea; --pm: #fbf5ea; --nm: #fbe3dc; }
 .comic section:nth-of-type(12) { --m: #fbe3dc; --pm: #fbf5ea; --nm: #141c33; }
-.comic section:nth-of-type(13) { --m: #141c33; --pm: #fbe3dc; --nm: #fbe3dc; }
-.comic section:nth-of-type(14) { --m: #fbe3dc; --pm: #141c33; --nm: #0b1020; }
+.comic section:nth-of-type(13) { --m: #141c33; --pm: #fbe3dc; --nm: #141c33; }
+.comic section:nth-of-type(14) { --m: #141c33; --pm: #141c33; --nm: #141c33; }
 .comic section:nth-of-type(1),.comic section:nth-of-type(2),.comic section:nth-of-type(3),.comic section:nth-of-type(4),.comic section:nth-of-type(5),.comic section:nth-of-type(8),.comic section:nth-of-type(9),.comic section:nth-of-type(10),.comic section:nth-of-type(11),.comic section:nth-of-type(12),.comic section:nth-of-type(13),.comic section:nth-of-type(14) {
   --mix: 24svh;
   background: linear-gradient(
@@ -259,3 +259,62 @@ html[lang="es"] .door-cap { font-size: clamp(.95rem, 4vw, 1.1rem); }
 
 /* 안내 글은 문 바로 아래에 */
 .door-cap { bottom: auto; top: calc(50% + min(43.5vw, 187.5px) + 22px); }
+
+
+/* 계속 내려가라는 표시: 세트마다 아래쪽에 작은 화살표 두 개가 겹쳐 있어요 */
+.js .comic .set { position: relative; }
+.js .comic .set::before, .js .comic .set::after { content: ""; position: absolute; left: 50%; width: 11px; height: 11px; margin-left: -6px; border: solid var(--ink); border-width: 0 2px 2px 0; rotate: 45deg; opacity: 0; pointer-events: none; animation: c-more 2s ease-in-out 1.6s infinite; }
+.js .comic .set::before { bottom: calc(4svh + 8px); }
+.js .comic .set::after { bottom: 4svh; animation-delay: 1.8s; }
+@keyframes c-more { 0%, 100% { opacity: 0; translate: 0 -4px; } 40%, 60% { opacity: .6; translate: 0 3px; } }
+.js .comic .finale .set::before, .js .comic .finale .set::after { display: none; }
+.dawn .set:first-child { --ink: #fdf6e9; }
+.dawn .set:first-child .t { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .js .comic .set::before, .js .comic .set::after { animation: none; opacity: .5; } }
+
+/* 문 안내 글은 처음 크기로 (위치는 문 바로 아래) */
+.door-cap { font-size: clamp(1.5rem, 6.4vw, 1.9rem); opacity: 1; }
+html[lang="es"] .door-cap { font-size: clamp(1.3rem, 5.6vw, 1.6rem); }
+
+/* 크게 보여 주고 싶은 그림들 */
+.comic img.w70.float { width: 100%; }
+.comic .sin { width: 60%; }
+.comic .gap { height: 44svh; }
+.comic .gap .god { width: 64%; }
+.comic .gap .girl { width: 36%; }
+
+/* 하나님의 사랑: 하트가 하나님에게서 하나씩 나와 포물선을 그리며 원래 자리로 내려앉아요 */
+.gift { position: relative; width: 62%; }
+.gift > img:first-child { width: 100%; position: relative; }
+.gift .gh { position: absolute; left: var(--sx); top: var(--sy); height: auto; translate: -50% -50%; opacity: 0; scale: 0; pointer-events: none; }
+.gift.in .gh {
+  animation:
+    c-fx 1.4s cubic-bezier(.3,.6,.2,1) calc(.3s + var(--i) * .25s) both,
+    c-fy 1.4s cubic-bezier(.6,0,.4,1) calc(.3s + var(--i) * .25s) both,
+    c-pop 1.4s cubic-bezier(.3,1.6,.5,1) calc(.3s + var(--i) * .25s) both,
+    c-bob 3.2s ease-in-out calc(1.9s + var(--i) * .25s) infinite;
+}
+@keyframes c-fx { to { left: var(--ex); } }
+@keyframes c-fy { to { top: var(--ey); } }
+@keyframes c-pop { 0% { opacity: 0; scale: 0; } 20% { opacity: 1; scale: 1.15; } 100% { opacity: 1; scale: 1; } }
+@keyframes c-bob { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .gift .gh { left: var(--ex); top: var(--ey); opacity: 1; scale: 1; animation: none !important; } }
+
+/* 하나님 아래의 빛과 마음 속 동그란 선들이 한꺼번에 깜빡깜빡해요 */
+.sin, .sad { position: relative; }
+.sin img, .sad img { width: 100%; }
+.sin img.sp, .sad img.sp { position: absolute; inset: 0; animation: c-blink 1.8s ease-in-out infinite; }
+@keyframes c-blink { 0%, 100% { opacity: 1; } 45%, 60% { opacity: .08; } }
+@media (prefers-reduced-motion: reduce) { .sin img.sp, .sad img.sp { animation: none; } }
+
+/* 마지막: 위의 남색 밤에서 새벽빛으로 서서히 밝아져요 (검은 그림이 잘 보이도록) */
+.comic section.finale { --ink: #2b2522; --bg: #fdeecb; background: linear-gradient(#141c33 0, #141c33 4%, #5a4a6b 14%, #e9a982 28%, #fdeecb 42%, #fdeecb 100%); }
+.again { color: #5a3a34; border-color: #5a3a3466; background: #fff8; }
+.credit { background: linear-gradient(#fdeecb, #f6dcc0); color: #5a3a34cc; padding-top: 6svh; }
+
+/* 마지막 칸: 그림이 완전히 노란(크림) 구간에 오도록 아래로 내려요 */
+.js .comic .finale .set { justify-content: flex-start; padding-top: 42svh; padding-bottom: 6svh; gap: 3svh; }
+
+/* 푸터는 그대로 두되, 그림이 나오는 마지막 화면에서는 보이지 않도록 위쪽을 넉넉히 비워요 */
+.credit { padding-top: 32svh; }
+.js .comic .finale .set { min-height: 100svh; justify-content: flex-start; padding: 42svh 0 6svh; gap: 3svh; }

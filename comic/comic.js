@@ -68,6 +68,21 @@
   if (!comic) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // 하나님의 사랑: 하트가 하나님에게서 하나씩 나와, 그림 속 원래 자리로 내려앉아요
+  comic.querySelectorAll("[data-gift]").forEach((box) => {
+    // [중심 x, 중심 y, 너비] (그림 크기 284×489 기준 %)
+    const homes = [[47.4, 35.7, 14.8], [64.3, 36.0, 14.1], [71.7, 43.4, 12.7], [49.8, 44.2, 13.4], [62.3, 51.3, 11.6], [32.6, 51.2, 12.7]];
+    homes.forEach(([x, y, w], i) => {
+      const h = document.createElement("img");
+      h.className = "gh";
+      h.src = `comic/img/gift-heart-${i + 1}.webp`;
+      h.alt = "";
+      h.setAttribute("aria-hidden", "true");
+      h.style.cssText = `--i:${i};--ex:${x}%;--ey:${y}%;--sx:${51 + (i % 2 ? 3 : -3)}%;--sy:30%;width:${w}%;`;
+      box.append(h);
+    });
+  });
+
   // 한 문장(또는 그림+문장)을 한 세트로 묶어요: 스크롤할 때마다 한 세트씩 화면을 채워요
   comic.querySelectorAll("section").forEach((sec) => {
     const all = sec.matches(".cover, .tight, .finale");
@@ -85,13 +100,21 @@
   });
   // 스크롤(휠·터치·키보드)을 한 번 감지하면 다음 세트가 정중앙에 오도록 슉 내려가요
   const sets = [...comic.querySelectorAll(".set")];
+  const last = sets[sets.length - 1];
+  // 마지막 칸은 조금 더 아래까지 내려가서 멈춰요 (그림이 노란 구간에 완전히 오도록)
+  const lastExtra = () => {
+    const r = last.getBoundingClientRect();
+    const base = r.top + scrollY + r.height / 2 - innerHeight / 2;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    return Math.max(0, Math.min(innerHeight * 0.22, max - base));
+  };
   const active = () => {
     const r = comic.getBoundingClientRect();
-    return r.top <= 2 && r.bottom >= innerHeight - 2;
+    return r.top <= 2 && r.bottom >= innerHeight - lastExtra() - 2;
   };
   const centerY = (el) => {
     const r = el.getBoundingClientRect();
-    return r.top + scrollY + r.height / 2 - innerHeight / 2;
+    return r.top + scrollY + r.height / 2 - innerHeight / 2 + (el === last ? lastExtra() : 0);
   };
   const nearest = () => {
     let k = 0, best = Infinity;
@@ -144,7 +167,9 @@
   const settle = () => {
     if (busy || touching || !active()) return;
     const i = nearest();
-    if (Math.abs(centerY(sets[i]) - scrollY) > 1.5) goTo(i);
+    const diff = centerY(sets[i]) - scrollY;
+    if (sets[i] === last && diff < 0) return;   // 마지막 칸 아래(크레딧)로는 자유롭게
+    if (Math.abs(diff) > 1.5) goTo(i);
   };
   addEventListener("scroll", () => { clearTimeout(settleT); settleT = setTimeout(settle, 140); }, { passive: true });
   addEventListener("resize", () => { clearTimeout(settleT); settleT = setTimeout(settle, 200); });
